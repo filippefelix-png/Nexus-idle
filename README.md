@@ -14,3 +14,5 @@ Jogue a versão publicada: https://muse.ai/s/nexus-o-reino-das-maquinas-mortas-x
 - Etapa 5: estágios, chefes e recompensas
 
 QA SYSTEM embutido no jogo (botão QA / F2).
+- Etapa 6: árvore de talentos (Lâmina, Égide, Nexus)
+- Polimento: painéis, pausa do AUTO, touch, HUD numérica
