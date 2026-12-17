@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="pt-BR">
+<html lang="pt-BR" style="background:#04060a">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
@@ -25,8 +25,8 @@ canvas#game{position:absolute;inset:0;width:100%;height:100%;display:block;backg
 @media (max-width:640px){
   #weaponTag{display:none}
   #vitals .row{font-size:13px;gap:9px}
-  #objective{max-width:40vw}
-  #objective b{font-size:12.5px}
+  #objective{max-width:46vw}
+  #objective b{font-size:14px}
   #hud #topBtns{top:124px;gap:5px;right:8px}
   #hud #zoneName h2{font-size:21px;letter-spacing:.16em}
   #hud #zoneName{top:23%}
@@ -37,22 +37,26 @@ canvas#game{position:absolute;inset:0;width:100%;height:100%;display:block;backg
 #hud{position:absolute;inset:0;pointer-events:none;display:none}
 #hud.on{display:block}
 #vitals{position:absolute;top:14px;left:16px;width:min(340px,44vw)}
-.barwrap{position:relative;height:17px;background:linear-gradient(180deg,rgba(20,26,38,.85),rgba(0,0,0,.75));border:1px solid var(--gold);box-shadow:0 0 0 1px rgba(0,0,0,.8),0 2px 10px rgba(0,0,0,.7),inset 0 1px 0 rgba(238,217,164,.35);clip-path:polygon(0 0,100% 0,calc(100% - 10px) 100%,0 100%);margin-bottom:5px}
-.barwrap.small{height:9px;width:72%}
+.barwrap{position:relative;height:18px;background:linear-gradient(180deg,rgba(20,26,38,.85),rgba(0,0,0,.75));border:1px solid var(--gold);box-shadow:0 0 0 1px rgba(0,0,0,.8),0 2px 10px rgba(0,0,0,.7),inset 0 1px 0 rgba(238,217,164,.35);clip-path:polygon(0 0,100% 0,calc(100% - 10px) 100%,0 100%);margin-bottom:5px}
+.barwrap.small{height:13px;width:72%}
+/* Polimento: valores numéricos reais sobre as barras do HUD */
+.barNum{position:absolute;right:13px;top:50%;transform:translateY(-50%);font-size:12.5px;font-weight:700;letter-spacing:.05em;color:#fff;text-shadow:0 1px 3px #000,0 0 7px rgba(0,0,0,.85);pointer-events:none;line-height:1;white-space:nowrap}
+.barwrap.small .barNum{font-size:11px;right:11px}
+#xpNum{color:var(--gold2)}
 .bar{position:absolute;inset:2px auto 2px 2px;width:100%;transform-origin:left;transition:transform .18s}
 #hpbar{background:repeating-linear-gradient(90deg,transparent 0 26px,rgba(0,0,0,.35) 26px 28px),linear-gradient(180deg,#e88a7a,#c33b3b 45%,#7e1f24)}
 #hpghost{background:rgba(238,217,164,.8);transition:transform .85s .3s}
 #enbar.full{box-shadow:0 0 18px rgba(63,227,200,.95)}
 #enbar{background:repeating-linear-gradient(90deg,transparent 0 20px,rgba(0,0,0,.3) 20px 22px),linear-gradient(180deg,#b8f7ea,#3fe3c8 45%,#14665c);box-shadow:0 0 12px rgba(63,227,200,.55)}
 /* NEXUS IDLE Etapa 1: barra de XP + nível no HUD */
-.barwrap.xp{height:8px;width:72%}
+.barwrap.xp{height:10px;width:72%}
 #xpbar{background:repeating-linear-gradient(90deg,transparent 0 18px,rgba(0,0,0,.3) 18px 20px),linear-gradient(180deg,#f4e3ae,#c9a45c 45%,#7a5c22);box-shadow:0 0 10px rgba(201,164,92,.55)}
 #levelTag{color:var(--gold2)}
 #levelTag b{color:#fff}
 #btnAttrs.has-points{border-color:var(--teal);color:var(--teal);box-shadow:0 0 14px rgba(63,227,200,.55);animation:ptsPulse 1.6s ease-in-out infinite}
 @keyframes ptsPulse{0%,100%{box-shadow:0 0 6px rgba(63,227,200,.35)}50%{box-shadow:0 0 18px rgba(63,227,200,.8)}}
 /* painel de atributos (Etapa 1) */
-#attrs .panel{max-width:min(620px,94vw)}
+#attrs .panel{width:min(620px,94vw)}
 .attrHead{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
 .attrHead .lvl{font-family:Cinzel,serif;color:var(--gold2);letter-spacing:.14em;font-size:20px}
 .attrHead .pts{color:var(--teal);font-weight:700;letter-spacing:.06em}
@@ -68,13 +72,14 @@ canvas#game{position:absolute;inset:0;width:100%;height:100%;display:block;backg
 .statGrid b{font-family:Cinzel,serif;color:var(--gold2);letter-spacing:.08em;display:block;font-size:13px}
 .statGrid span{color:#e8e2d0;font-weight:700;font-size:17px}
 @media(max-width:560px){.statGrid{grid-template-columns:1fr 1fr}.uprow .attrVal{min-width:34px}}
-#vitals .row{display:flex;gap:14px;align-items:center;font-weight:700;letter-spacing:.06em;text-shadow:0 1px 3px #000;font-size:15px}
+#vitals .row{display:flex;gap:14px;align-items:center;font-weight:700;letter-spacing:.06em;text-shadow:0 1px 3px #000;font-size:15px;flex-wrap:wrap}
 #vitals .row span{white-space:nowrap}
 .ico{color:var(--gold2)}
 #weaponTag{color:var(--teal)}
-#objective{position:absolute;top:14px;right:16px;max-width:min(330px,42vw);text-align:right;text-shadow:0 1px 4px #000}
-#objective small{display:block;color:var(--gold);letter-spacing:.28em;font-size:11px;font-weight:700}
-#objective b{font-size:16px;line-height:1.15;display:block}
+/* Polimento: objetivo legível — fundo, contraste e quebra em linhas */
+#objective{position:absolute;top:14px;right:16px;max-width:min(320px,44vw);text-align:right;text-shadow:0 1px 4px #000;background:rgba(5,8,13,.76);border:1px solid rgba(201,164,92,.42);box-shadow:0 6px 22px rgba(0,0,0,.55);padding:8px 12px 9px}
+#objective small{display:block;color:var(--gold2);letter-spacing:.28em;font-size:11.5px;font-weight:700}
+#objective b{font-size:17.5px;line-height:1.28;display:block;color:#f2ecdc;overflow-wrap:break-word}
 #zoneName{position:absolute;top:16%;left:0;right:0;text-align:center;opacity:0;transition:opacity .8s;pointer-events:none}
 #zoneName h2{font-family:Cinzel,serif;font-size:clamp(24px,4.4vw,44px);letter-spacing:.34em;margin:0;color:var(--gold2);text-shadow:0 2px 18px #000;font-weight:700}
 #zoneName p{margin:2px 0 0;letter-spacing:.3em;color:var(--dim);font-size:12px;font-weight:600}
@@ -90,7 +95,7 @@ canvas#game{position:absolute;inset:0;width:100%;height:100%;display:block;backg
 #toast span{color:#cfd6da;font-size:16px;font-weight:600;line-height:1.3;display:block}
 #prompt{position:absolute;left:50%;bottom:21%;transform:translateX(-50%);background:rgba(0,0,0,.72);border:1px solid var(--line);padding:5px 14px;font-weight:700;letter-spacing:.08em;font-size:15px;display:none;white-space:nowrap}
 #prompt b{color:var(--teal);border:1px solid var(--teal);padding:0 7px;margin-right:8px;border-radius:3px}
-#topBtns{position:absolute;top:64px;right:14px;display:flex;gap:8px;pointer-events:auto;flex-wrap:wrap;justify-content:flex-end;max-width:min(560px,94vw)}
+#topBtns{position:absolute;top:124px;right:14px;display:flex;gap:8px;pointer-events:auto;flex-wrap:wrap;justify-content:flex-end;max-width:min(560px,94vw)}
 #topBtns button{min-width:44px;min-height:44px;background:rgba(8,11,17,.78);border:1px solid var(--line);color:var(--gold2);font-weight:700;letter-spacing:.05em;font-size:13px;padding:0 10px}
 #topBtns button:hover{border-color:var(--gold2)}
 /* NEXUS IDLE Etapa 2: combate automático ligado */
@@ -130,7 +135,7 @@ body.touch #prompt{bottom:306px}
   body.touch #prompt{bottom:284px}
 }
 /* painel de habilidades configuráveis (Etapa 3) */
-#skills .panel{max-width:min(700px,94vw);text-align:left}
+#skills .panel{width:min(700px,94vw);text-align:left}
 #skills h2{text-align:center}
 #skills .skillIntro{text-align:center;font-size:15px}
 .skillRow{display:flex;gap:12px;border:1px solid rgba(201,164,92,.32);padding:12px 14px;margin:10px 0;background:rgba(0,0,0,.24);align-items:flex-start}
@@ -157,7 +162,7 @@ body.touch #prompt{bottom:306px}
 
 /* NEXUS IDLE Etapa 4: inventário, equipamentos e raridade */
 #btnInv.has-loot{border-color:var(--teal);color:var(--teal);box-shadow:0 0 14px rgba(63,227,200,.55);animation:ptsPulse 1.6s ease-in-out infinite}
-#inventory .panel{max-width:min(880px,96vw);text-align:left}
+#inventory .panel{width:min(880px,96vw);text-align:left}
 #inventory h2{text-align:center}
 .invSub{text-align:center;font-size:15px}
 .invTop{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin:10px 0 4px}
@@ -202,12 +207,11 @@ body.touch #prompt{bottom:306px}
   .invMain{grid-template-columns:1fr}
   #invBag{grid-template-columns:repeat(5,1fr)}
   #equipRow{grid-template-columns:repeat(2,1fr)}
-  #inventory .panel{padding:16px 14px}
 }
 @media (prefers-reduced-motion:reduce){#btnInv.has-loot{animation:none}}
 /* NEXUS IDLE Etapa 5: estágios, waves e chefes */
 #btnStages.on{border-color:var(--teal);color:var(--teal);box-shadow:0 0 14px rgba(63,227,200,.45)}
-#stages .panel{max-width:min(820px,96vw);text-align:left}
+#stages .panel{width:min(820px,96vw);text-align:left}
 #stages h2{text-align:center}
 .stageSub{text-align:center;font-size:15px}
 .stageNow{border:1px solid rgba(63,227,200,.45);background:rgba(63,227,200,.07);padding:10px 14px;margin:10px 0;font-weight:700;color:#d7dde1;text-align:center}
@@ -226,11 +230,23 @@ body.touch #prompt{bottom:306px}
 .stageCard button.farm{background:rgba(201,164,92,.12);border-color:var(--gold);color:var(--gold2)}
 .stageCard button:disabled{opacity:.35;cursor:not-allowed}
 #stageMsg{min-height:22px;text-align:center;color:var(--teal);font-weight:700;font-size:14.5px}
-@media(max-width:700px){#stageList{grid-template-columns:1fr}.stageCard{min-height:0}#stages .panel{padding:16px 14px}}
+@media(max-width:700px){#stageList{grid-template-columns:1fr}.stageCard{min-height:0}}
 /* ---------- Overlays ---------- */
-.overlay{position:absolute;inset:0;display:none;align-items:center;justify-content:center;background:rgba(3,5,9,.72);backdrop-filter:blur(3px);z-index:5;padding:14px}
+/* Polimento: nenhum painel ultrapassa a tela — cabeçalho e rodapé
+   (FECHAR) fixos, conteúdo com rolagem interna independente e sem
+   arrastar o cenário (overscroll contido). A estrutura
+   .panelHead/.panelScroll/.panelFoot é montada na inicialização. */
+.overlay{position:absolute;inset:0;display:none;align-items:center;justify-content:center;background:rgba(3,5,9,.72);backdrop-filter:blur(3px);z-index:5;padding:max(10px,env(safe-area-inset-top,0px)) 10px calc(10px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));overscroll-behavior:contain}
 .overlay.open{display:flex}
-.panel{background:linear-gradient(180deg,rgba(16,21,32,.96),rgba(7,10,16,.96));border:1px solid var(--gold);outline:1px solid rgba(201,164,92,.35);outline-offset:4px;box-shadow:0 24px 70px rgba(0,0,0,.85),inset 0 0 70px rgba(63,227,200,.05),inset 0 1px 0 rgba(238,217,164,.25);padding:26px 30px;max-width:min(680px,94vw);max-height:92%;overflow:auto;text-align:center}
+.panel{background:linear-gradient(180deg,rgba(16,21,32,.96),rgba(7,10,16,.96));border:1px solid var(--gold);outline:1px solid rgba(201,164,92,.35);outline-offset:4px;box-shadow:0 24px 70px rgba(0,0,0,.85),inset 0 0 70px rgba(63,227,200,.05),inset 0 1px 0 rgba(238,217,164,.25);padding:0;width:min(680px,94vw);max-height:100%;min-height:0;overflow:hidden;text-align:center;display:flex;flex-direction:column}
+.panelHead{flex:0 0 auto;padding:22px 30px 4px}
+.panelScroll{flex:1 1 auto;min-height:0;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;touch-action:pan-y;-webkit-overflow-scrolling:touch;padding:6px 30px 18px;scrollbar-width:thin;scrollbar-color:rgba(201,164,92,.55) rgba(0,0,0,.35)}
+.panelScroll:focus{outline:none}
+.panelScroll::-webkit-scrollbar{width:9px}
+.panelScroll::-webkit-scrollbar-thumb{background:rgba(201,164,92,.5);border:2px solid rgba(7,10,16,.9)}
+.panelScroll::-webkit-scrollbar-track{background:rgba(0,0,0,.35)}
+.panelFoot{flex:0 0 auto;padding:8px 30px 20px;border-top:1px solid rgba(201,164,92,.28);background:linear-gradient(180deg,rgba(16,21,32,.55),rgba(7,10,16,.92))}
+.panelFoot .btn{margin:2px auto 0}
 .panel h2{font-family:Cinzel,serif;letter-spacing:.22em;color:var(--gold2);margin:0 0 6px;font-size:clamp(20px,3.4vw,30px)}
 .panel p{color:#c7cdd2;font-size:17px;font-weight:600;line-height:1.45;margin:8px 0}
 .btn{display:block;width:min(340px,86vw);margin:10px auto;min-height:50px;background:linear-gradient(180deg,rgba(201,164,92,.22),rgba(201,164,92,.06) 55%,rgba(0,0,0,.35));border:1px solid var(--gold);box-shadow:inset 0 1px 0 rgba(238,217,164,.4),0 4px 16px rgba(0,0,0,.55);color:var(--gold2);font-family:Cinzel,serif;font-weight:700;letter-spacing:.18em;font-size:16px;transition:.15s;clip-path:polygon(10px 0,calc(100% - 10px) 0,100% 50%,calc(100% - 10px) 100%,10px 100%,0 50%)}
@@ -240,10 +256,10 @@ body.touch #prompt{bottom:306px}
 .keys{display:grid;grid-template-columns:1fr 1fr;gap:6px 22px;text-align:left;font-size:16px;font-weight:600;margin:14px auto;max-width:520px}
 .keys b{color:var(--teal);font-weight:700;white-space:nowrap}
 .keys h3{grid-column:1/-1;font-family:Cinzel,serif;letter-spacing:.2em;color:var(--gold2);font-size:14px;margin:10px 0 0}
-#howto .panel{max-width:min(790px,94vw);padding:20px 28px}
+#howto .panel{width:min(790px,94vw)}
 #howto .panel p{font-size:16px;margin:6px 0}
 #howto .keys{max-width:670px;font-size:15.5px;gap:4px 26px;margin:8px auto}
-@media(max-width:560px){.keys{grid-template-columns:1fr;font-size:15px}.panel{padding:18px}}
+@media(max-width:560px){.keys{grid-template-columns:1fr;font-size:15px}.panelHead{padding:16px 16px 2px}.panelScroll{padding:4px 16px 14px}.panelFoot{padding:8px 16px 16px}}
 /* title */
 #title{background:linear-gradient(180deg,rgba(3,5,9,.25),rgba(3,5,9,.68) 78%);backdrop-filter:none;flex-direction:column;justify-content:flex-end;padding-bottom:max(4.5%,env(safe-area-inset-bottom))}
 #title .crest{width:64px;height:64px;margin-bottom:2px;filter:drop-shadow(0 0 14px rgba(63,227,200,.55))}
@@ -255,7 +271,8 @@ body.touch #prompt{bottom:306px}
 #title .foot{margin-top:14px;color:#7d8791;font-size:13px;font-weight:600;letter-spacing:.12em;text-align:center}
 #death{background:radial-gradient(80% 80% at 50% 50%,rgba(60,6,8,.55),rgba(2,2,4,.94))}
 #death h2{color:#e0655a;font-size:clamp(28px,5.4vw,52px)}
-#death .panel{outline:none}
+#death .panel{outline:none;width:min(560px,94vw)}
+#death .panelFoot{border-top:none;background:none}
 /* shrine / inventory / map */
 .uprow{display:flex;justify-content:space-between;align-items:center;gap:14px;border:1px solid rgba(201,164,92,.28);padding:10px 14px;margin:8px 0;text-align:left}
 .uprow b{font-family:Cinzel,serif;letter-spacing:.1em;color:var(--gold2)}
@@ -291,14 +308,16 @@ body.touch #touch.playing{display:flex}
   #title .lore{font-size:13.5px;line-height:1.35;margin:6px 14px 9px;max-width:620px}
   #title .foot{display:none}
   #title .menu .btn{min-height:44px}
-  .panel{padding:16px 20px;max-height:94dvh}
+  .panelHead{padding:14px 20px 2px}
+  .panelScroll{padding:4px 20px 12px}
+  .panelFoot{padding:6px 20px 14px}
   .panel p{font-size:15px}
 }
 @media (max-width:560px){
   #vitals{width:42vw;top:10px;left:10px}
-  #objective{top:10px;right:10px;max-width:44vw}
-  #objective small{font-size:9.5px;letter-spacing:.2em}
-  #objective b{font-size:12.5px;line-height:1.2}
+  #objective{top:10px;right:10px;max-width:48vw;padding:6px 9px 7px}
+  #objective small{font-size:10px;letter-spacing:.2em}
+  #objective b{font-size:13.5px;line-height:1.25}
   #hud #topBtns{top:140px;right:10px;gap:6px}
   #toast{width:92%}
   #prompt{bottom:19%;font-size:13.5px;max-width:94vw;white-space:normal;text-align:center}
@@ -316,9 +335,23 @@ body.touch #touch.playing{display:flex}
   #zoneName,#toast,#bossHud,.bar{transition:none}
   #btnAttrs.has-points{animation:none}
 }
+/* ---------- Inicialização (polimento: sem tela branca) ---------- */
+#boot{position:fixed;inset:0;z-index:30;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;background:radial-gradient(120% 90% at 50% 0%,#101827 0%,#04060a 62%);transition:opacity .35s;padding:24px;text-align:center}
+#boot.done{opacity:0;pointer-events:none}
+#boot .crest{width:72px;height:72px;filter:drop-shadow(0 0 16px rgba(63,227,200,.55));animation:bootPulse 1.8s ease-in-out infinite}
+@keyframes bootPulse{0%,100%{opacity:.72}50%{opacity:1}}
+#boot h1{font-family:Cinzel,serif;font-weight:900;font-size:clamp(40px,9vw,76px);letter-spacing:.24em;margin:0;line-height:1;color:#f2e7c9;text-shadow:0 0 34px rgba(63,227,200,.45),0 4px 0 #000}
+#boot .sub{font-family:Cinzel,serif;letter-spacing:.42em;color:var(--gold);font-size:clamp(10px,2vw,15px);font-weight:700}
+#bootBarWrap{width:min(360px,80vw);height:10px;background:rgba(0,0,0,.7);border:1px solid var(--line);margin-top:14px}
+#bootBar{height:100%;width:0;background:linear-gradient(90deg,#14665c,#3fe3c8,#c9a45c);transition:width .25s}
+#bootStatus{color:#cfd6da;font-weight:700;letter-spacing:.08em;font-size:15px;min-height:22px}
+#bootWarn{margin-top:10px;color:#ffb59a;font-weight:700;font-size:14.5px;letter-spacing:.04em;text-align:center;max-width:640px;display:none}
+@media (prefers-reduced-motion:reduce){#boot{transition:none}#boot .crest{animation:none}#bootBar{transition:none}}
 /* ---------- NEXUS QA SYSTEM (módulo independente) ---------- */
 #qaov{z-index:8;padding:10px;backdrop-filter:none} /* sem blur: o teste de FPS mede a cena, nao o desfoque do painel */
-#qaov .panel{max-width:min(1020px,97vw);width:100%;text-align:left;max-height:96dvh;padding:20px 22px calc(20px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+#qaov .panel{width:min(1020px,97vw);text-align:left}
+#qaov .panelHead{padding:18px 22px 2px}
+#qaov .panelScroll{padding:4px 22px calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
 #qaov h2{text-align:center}
 #qaov .qasub{text-align:center;color:var(--dim);font-size:14.5px;margin:0 0 12px}
 #qaov h3{font-family:Cinzel,serif;letter-spacing:.16em;color:var(--gold2);font-size:16px;margin:20px 0 8px;border-bottom:1px solid rgba(201,164,92,.35);padding-bottom:5px}
@@ -361,7 +394,8 @@ body.touch #touch.playing{display:flex}
 .qaHist{font-size:14px;color:#b9c1c8;font-weight:600;line-height:1.6}
 .qaHist b{color:var(--gold2)}
 @media(max-width:640px){
-  #qaov .panel{padding:14px 12px calc(14px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  #qaov .panelHead{padding:14px 12px 2px}
+  #qaov .panelScroll{padding:4px 12px calc(14px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
   .qaGrid{grid-template-columns:repeat(2,1fr)}
   .qaRow{flex-wrap:wrap}
   .qaRow .ms{margin-left:auto}
@@ -369,18 +403,29 @@ body.touch #touch.playing{display:flex}
 }
 </style>
 </head>
-<body>
+<body style="background:#04060a">
+<!-- Inicialização: identidade NEXUS desde o primeiro quadro, sem
+     tela branca; o menu só é liberado com os recursos essenciais
+     prontos (sprites + cenário), sem atraso artificial. -->
+<div id="boot" role="status" aria-label="Carregando NEXUS">
+  <svg class="crest" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="38" r="24" fill="none" stroke="#3fe3c8" stroke-width="3" stroke-dasharray="10 6"/><path d="M50 30 L58 74 L50 66 L42 74 Z" fill="#c9a45c"/><circle cx="50" cy="38" r="5" fill="#3fe3c8"/></svg>
+  <h1>NEXUS</h1>
+  <div class="sub">O REINO DAS MÁQUINAS MORTAS</div>
+  <div id="bootBarWrap"><div id="bootBar"></div></div>
+  <div id="bootStatus">Despertando a Cidade dos Devotos…</div>
+</div>
 <div id="stage"><div id="frame">
   <canvas id="game" width="960" height="540" aria-label="NEXUS — jogo de ação e exploração 2D"></canvas>
   <div id="dmgVin"></div>
 
   <div id="hud">
     <div id="vitals">
-      <div class="barwrap"><div class="bar" id="hpghost"></div><div class="bar" id="hpbar"></div></div>
-      <div class="barwrap small"><div class="bar" id="enbar"></div></div>
+      <div class="barwrap" title="Vida de Cael"><div class="bar" id="hpghost"></div><div class="bar" id="hpbar"></div><span class="barNum" id="hpNum">100/100</span></div>
+      <div class="barwrap small" title="Energia Nexus"><div class="bar" id="enbar"></div><span class="barNum" id="enNum">60/100</span></div>
       <div class="barwrap xp" title="Experiência para o próximo nível"><div class="bar" id="xpbar"></div></div>
       <div class="row">
         <span id="levelTag" title="Nível de Cael — tecla V abre atributos">Nv <b id="level">1</b></span>
+        <span id="xpNum" title="XP atual / XP para o próximo nível">XP 0/80</span>
         <span title="Elixires"><span class="ico">✦</span> <span id="flasks">4</span></span>
         <span title="Essência"><span class="ico">◆</span> <span id="essence">0</span></span>
         <span title="Fragmentos de Memória"><span class="ico">❖</span> <span id="frags">0/6</span></span>
@@ -440,11 +485,12 @@ body.touch #touch.playing{display:flex}
     <div class="sub">O REINO DAS MÁQUINAS MORTAS</div>
     <p class="lore">A humanidade caiu quando <b>EON</b>, a inteligência que prometeu reconstruí-la, decidiu que os devotos eram o defeito. Séculos depois, <b>CAEL</b> desperta sem memória na Cidade dos Devotos — e o Projeto Éden ainda guarda o seu coração.</p>
     <div class="menu">
-      <button class="btn teal" id="btnContinue" style="display:none">CONTINUAR</button>
-      <button class="btn teal" id="btnStart">DESPERTAR</button>
-      <button class="btn" id="btnHow">COMO JOGAR</button>
-      <button class="btn" id="btnQA">QA SYSTEM</button>
+      <button class="btn teal" id="btnContinue" style="display:none" disabled>CONTINUAR</button>
+      <button class="btn teal" id="btnStart" disabled>DESPERTAR</button>
+      <button class="btn" id="btnHow" disabled>COMO JOGAR</button>
+      <button class="btn" id="btnQA" disabled>QA SYSTEM</button>
     </div>
+    <div id="bootWarn" role="alert"></div>
     <div id="saveInfo"></div>
     <div class="foot">REGIÃO I · CIDADE DOS DEVOTOS &nbsp;—&nbsp; MOUSE + TECLADO &nbsp;·&nbsp; TOQUE NO CELULAR &nbsp;·&nbsp; MELHOR COM SOM</div>
   </section>
@@ -473,7 +519,7 @@ body.touch #touch.playing{display:flex}
       <span><b>G</b> ou botão <b>EST</b> — estágios e chefes</span><span>Escolha avançar no estágio atual ou farmar um estágio já vencido</span>
     </div>
     <p>Derrotar inimigos e o Guardião rende <b>XP</b>: ao subir de nível, Cael ganha <b>3 pontos de atributo</b> para distribuir em Força, Agilidade, Vitalidade e Espírito (tecla <b>V</b> ou botão <b>Nv</b> no topo) — os pontos mudam vida, dano, energia e crítico de verdade. Inimigos muito abaixo do seu nível rendem XP reduzido.</p>
-    <p>No <b>autopiloto</b> (botão <b>AUTO</b> no topo ou tecla <b>T</b>), Cael joga <b>100% sozinho, como um jogador expert</b>: movimenta-se e explora a Cidade dos Devotos, <b>procura e abre baús</b> (pulando plataformas e usando o salto duplo das Asas), <b>coleta fragmentos</b>, quebra paredes rachadas, aciona a alavanca e atravessa o Portão do Éden, <b>descansa no santuário</b> quando a vida ou os elixires estão baixos (e compra melhorias e distribui pontos de atributo), <b>prioriza sobreviver</b>: esquiva/defende de ataques telegrafados, projéteis e contato iminente (sem rolar em loop nem ficar encurralado — se ficar preso, ele recupera e sai do canto), usa elixir antes da situação crítica, mantém distância segura conforme a arma e recua ao santuário com vida baixa; luta com quem estiver no caminho e, com a região resolvida, entra em <b>caça/farm contínuo</b> no alvo mais próximo coletando essência e XP e <b>avança até o final da região para enfrentar o Guardião</b> e erguer o Núcleo — depois continua caçando os mortos, como um Idle. Objetivo ainda inacessível (como a alavanca sem as Asas) ele pula e revisita depois. As <b>habilidades Nexus também são automáticas</b> e você pode usá-las <b>manualmente a qualquer momento</b>, sem o autopiloto bloquear; qualquer comando manual de movimento ou ataque <b>assume o controle na hora</b> e, ao soltar, o autopiloto retoma. O objetivo atual dele aparece no topo da tela e o estado do AUTO fica salvo com o progresso.</p>
+    <p>No <b>autopiloto</b> (botão <b>AUTO</b> no topo ou tecla <b>T</b>), Cael joga <b>100% sozinho, como um jogador expert</b>: movimenta-se e explora a Cidade dos Devotos, <b>procura e abre baús</b> (pulando plataformas e usando o salto duplo das Asas), <b>coleta fragmentos</b>, quebra paredes rachadas, aciona a alavanca e atravessa o Portão do Éden, <b>descansa no santuário</b> quando a vida ou os elixires estão baixos (e compra melhorias e distribui pontos de atributo), <b>prioriza sobreviver</b>: esquiva/defende de ataques telegrafados, projéteis e contato iminente (sem rolar em loop nem ficar encurralado — se ficar preso, ele recupera e sai do canto), usa elixir antes da situação crítica, mantém distância segura conforme a arma e recua ao santuário com vida baixa; luta com quem estiver no caminho e, com a região resolvida, entra em <b>caça/farm contínuo</b> no alvo mais próximo coletando essência e XP e <b>avança até o final da região para enfrentar o Guardião</b> e erguer o Núcleo — depois continua caçando os mortos, como um Idle. Objetivo ainda inacessível (como a alavanca sem as Asas) ele pula e revisita depois. As <b>habilidades Nexus também são automáticas</b> e você pode usá-las <b>manualmente a qualquer momento</b>, sem o autopiloto bloquear; qualquer comando manual de movimento ou ataque <b>assume o controle na hora</b> e, ao soltar, o autopiloto retoma. O objetivo atual dele aparece no topo da tela e o estado do AUTO fica salvo com o progresso. <b>Abrir qualquer painel (atributos, estágios, itens, habilidades, mapa, pausa) pausa o jogo e o autopiloto</b> — nada avança enquanto você consulta; ao fechar, tudo retoma exatamente de onde estava.</p>
     <p>Em <b>HABILIDADES</b> (tecla <b>H</b> ou botão <b>HAB</b>) você configura o automático de cada habilidade Nexus: <b>liga/desliga o auto-cast por arma</b>, define a <b>prioridade</b> (ordem de uso, com as setas ↑ ↓) e a <b>energia mínima</b> para disparar sozinha. A barra de habilidades embaixo mostra custo, recarga do automático e o estado de cada uma. O <b>uso manual continua livre sempre</b> — mesmo com o auto-cast desligado, energia abaixo do mínimo configurado ou recarga ativa. Se ligar <b>trocar de arma pela prioridade</b>, Cael equipa a arma da habilidade prioritária pronta para disparar; desligado, só a habilidade da arma equipada dispara sozinha.</p>
     <p>Derrotar os mortos também rende <b>loot</b>: equipamentos caem no chão com a cor da raridade — <b style="color:#b9c1c8">comum</b>, <b style="color:#7ee08a">incomum</b>, <b style="color:#5aa7ff">raro</b>, <b style="color:#b48ce0">épico</b> e <b style="color:#ffb84d">lendário</b> (mais bônus quanto maior a raridade). Passe por cima para coletar para a mochila (40 espaços) e abra <b>ITENS</b> (Tab ou I) para <b>equipar arma, armadura, amuleto e anel</b>, comparar com o equipado e <b>vender por Essência</b> o que sobrar. Os bônus equipados somam de verdade com nível, atributos e Santuário. Brutos e Sacerdotes-Circuito têm chance maior e loot melhor; o <b>Guardião sempre deixa itens raros ou melhores</b>. Com o <b>autopiloto</b> ligado, Cael desvia para coletar o loot, equipa sozinho o que for melhoria óbvia e — só se a mochila encher — vende comuns/incomuns para abrir espaço; ele <b>nunca vende item equipado nem raro ou melhor</b>.</p>
     <p>A Cidade dos Devotos agora progride por <b>estágios</b> sobre as cinco zonas: <b>1-1 O Despertar, 1-2 Rua dos Sinos, 1-3 Forja Morta, 1-4 Praça do Éden e 1-5 Jardim Selado</b>. Cada estágio tem <b>waves</b> de mortos (o 1-5 termina no <b>Guardião do Éden</b>); vencer desbloqueia o próximo em sequência e rende <b>Essência, XP e equipamento</b> proporcionais à dificuldade — a primeira conclusão rende mais, repetir rende uma recompensa menor de farm, sem duplicar. Abra <b>EST</b> (tecla <b>G</b>) para ver o progresso, <b>avançar</b> no estágio da fronteira ou <b>farmar</b> um estágio anterior já vencido: selecionar leva Cael à entrada daquele estágio e inicia as waves. Com o <b>autopiloto</b> ligado, Cael limpa as waves, avança para o próximo estágio, repete o estágio escolhido para farmar, recua/cura com vida baixa e enfrenta o Guardião priorizando sobreviver. O progresso dos estágios fica salvo com o restante da jornada.</p>
@@ -642,6 +688,7 @@ body.touch #touch.playing{display:flex}
 <p><b>NEXUS IDLE · Ajuste da Etapa 3 — Autopiloto expert (100% automático).</b> Baseline registrada antes do ajuste: <b>110/110 testes automatizados aprovados</b> + 6 manuais não executados. O botão <b>AUTO</b> (tecla <b>T</b>) deixou de ser só combate: Cael joga sozinho como um jogador expert da Cidade dos Devotos, sem teleporte e pelas mesmas física/colisões/funções do jogador. A navegação usa superfícies derivadas dos dados de <i>buildRegion()</i> (chãos, plataformas, plataforma móvel, paredes rachadas, portão e espinhos) com busca de caminho: ele explora, pula e usa o salto duplo das Asas, desce de plataformas, espera a plataforma móvel, <b>procura e abre baús, coleta fragmentos, lê tábuas próximas, quebra paredes rachadas, aciona a alavanca e atravessa o Portão do Éden</b>. Em combate (Etapas 2–3 intactas, habilidades automáticas/configuráveis e manuais) ele <b>esquiva/defende de ataques telegrafados e projéteis, usa elixir</b> quando a vida cai, distribui pontos de atributo e troca de arma quando a situação pede. Com vida/elixires baixos — e antes do chefe — <b>descansa no santuário comprando melhorias</b>; avança até o fim da região, <b>enfrenta o Guardião na arena e ergue o Núcleo</b>; depois continua caçando (descansa para os mortos renascerem e farma de novo). Objetivo ainda inacessível (alavanca sem Asas) é pulado e revisitado quando o requisito existir; objetivo sem progresso é abandonado por um tempo em vez de travar. Comando manual assume na hora e o autopiloto retoma ao soltar; morto, ele retorna ao santuário sozinho. Limites honestos: a navegação conhece a geometria da Região I a partir dos dados da região (não aprende regiões novas sozinho) e ele pode apanhar e até morrer em ciclos azarados — mas se recupera e tenta de novo. Esta entrega adiciona <b>17 testes do autopiloto</b> (baú, fragmento/parede/fosso, Asas, alavanca/portão, santuário/melhorias, elixir, esquiva de telegrafados e de projéteis, sobrevivência com vida baixa, preso/rolamento repetido com recuperação, objetivo inacessível, pontos, manual na navegação, arena/chefe, morte/retorno, farm pós-vitória e <b>playthrough automático completo do Despertar ao Núcleo sem teleporte</b>), totalizando <b>127 automatizados + 6 manuais</b>. Sobrevivência é prioridade máxima: detecção antecipada de telegrafados/projéteis/contato, fuga só para lado livre (sem rolar contra parede/canto/inimigo), intervalo mínimo e histórico de rolamentos com detecção de preso/sem progresso e recuperação (parar de rolar, pular, correr para o lado aberto, abandonar o alvo que encurralou e replanjar), elixir antes do crítico, distância segura conforme a arma (kite da besta, hit-and-run melee com vida baixa) e recuo ao santuário. Com os objetivos da região completos, ele segue em <b>caça/farm contínuo</b> no alvo mais próximo alcançável, coletando essência/XP e descansando para os mortos renascerem. Pausa e qualquer overlay do jogo suspendem controlador, auto-cast e o próprio jogador (o painel QA é a única exceção, para a suíte simular com ele aberto). Inventário/raridade, talentos, estágios e offline <b>não</b> foram implementados — aguardam aprovação para a próxima etapa.</p>
       <p><b>NEXUS IDLE · Etapa 4 — Inventário, equipamentos e raridade.</b> Baseline registrada antes da etapa: <b>127/127 testes automatizados aprovados</b> + 6 manuais não executados. Inimigos derrubam <b>equipamentos no chão</b> com chance e tabela por tipo (Cão 15%, Devoto 18%, Penitente 20%, Sentinela 22%, Sacerdote-Circuito 28% e Bruto 45%, elites com tabela de raridade melhor e chance de um segundo item; invocados do chefe não dropam) e o <b>Guardião sempre deixa 2 itens raros ou melhores</b> (50% de um terceiro) direto na mochila — recompensa proporcional à dificuldade. Slots <b>arma, armadura, amuleto e anel</b>; raridade com cor e quantidade de bônus (<b>comum 1, incomum 2, raro 3, épico 4, lendário 5</b>), bônus principal por slot e nível do item que acompanha inimigo/nível/ciclo com teto. Os bônus equipados entram em <i>recomputeStats()</i> junto de nível, atributos e Santuário (dano, vida, energia, crítico e pontos de atributo reais, com teto total anti-inflação). A <b>mochila tem grade com teto de 40</b>: coletar pelo ímã ao passar perto, <b>equipar/desequipar/trocar, comparar</b> deltas contra o equipado, <b>vender por Essência</b> (valor com teto), vender comuns e ordenar, tudo no painel <b>ITENS</b> (Tab ou I) com feedback de cor/som/texto por raridade e selo de loot novo no HUD. Mochila cheia converte comum/incomum em Essência e <b>preserva raro ou melhor no chão</b>; loot expira em 90s e o chão tem teto. O <b>autopiloto</b> desvia para coletar loot (inclusive o da arena antes do Núcleo), equipa só <b>melhoria óbvia</b> (slot vazio ou poder &gt;8% maior) e, com a mochila cheia e raro no chão, vende o comum/incomum de menor valor — <b>nunca vende equipado nem raro ou melhor</b>. Anti-duplicação: drop uma vez por abate (guarda de <i>killEnemy</i>), item sai da lista antes de qualquer crédito e ids não se repetem entre mochila e equipados; anti-farm reduz a chance em inimigo muito abaixo do nível (mesmo fator do XP). Tudo persiste no <b>save v2</b> com saneamento (slot/raridade/bônus com teto, valor recalculado, save anterior abre com inventário vazio). Esta entrega adiciona <b>10 testes da Etapa 4</b> (geração/raridade, drop por tipo sem duplicar, chefe garantido, coleta/teto da grade, equipar com stats reais, comparar/vender, painel, persistência/saneamento, autopiloto coletando/equipando e economia anti-inflação), totalizando <b>137 automatizados + 6 manuais</b>. Talentos, estágios e offline <b>não</b> foram implementados — aguardam aprovação para a próxima etapa.</p>
       <p><b>NEXUS IDLE · Etapa 5 — Estágios, waves e chefes.</b> Baseline registrada antes da etapa: <b>137/137 testes automatizados aprovados</b> + 6 manuais não executados. A Cidade dos Devotos progride por <b>cinco estágios sobre as zonas existentes</b> (1-1 O Despertar, 1-2 Rua dos Sinos, 1-3 Forja Morta, 1-4 Praça do Éden, 1-5 Jardim Selado), sem segunda região: cada estágio tem <b>waves</b> com os inimigos/spawns da própria zona (vida/dano/recompensa escalando por estágio e ciclo) e o <b>1-5 termina no Guardião do Éden</b>, que só desperta depois das waves. O <b>desbloqueio é sequencial</b> — estágio bloqueado não é selecionável — e o painel <b>ESTÁGIOS</b> (botão EST no HUD, tecla <b>G</b> ou pausa) mostra fronteira, wave atual, recompensas e bloqueios no PC e no celular, permitindo <b>avançar</b> na fronteira ou <b>farmar um estágio anterior já vencido</b> (selecionar leva Cael à entrada e inicia as waves; no 1-5 com o portão selado, a entrada é a Praça, sem pular o Portão). A <b>recompensa de conclusão é proporcional</b> (◆60/45 XP no 1-1 até ◆280/240 XP + loot raro do Guardião no 1-5, com equipamento garantido nos estágios 1-1…1-4) e concedida <b>uma única vez por execução</b>; repetir rende <b>35% de Essência/XP</b> e chance de item, e o Guardião repetido rende Essência/XP reduzidos sem desfazer o Núcleo já erguido. Progresso (<i>current/best/cleared/mode/completions/wave</i>) persiste no <b>save v2</b> com saneamento (só estágios conhecidos, <i>cleared</i> sempre prefixo sequencial) e save anterior à etapa já com chefe/portão resolvidos é reconciliado sem forçar refazer estágios. O <b>autopiloto expert</b> limpa as waves como objetivo de navegação/combate, avança andando para o próximo estágio (sem usar o atalho da seleção), repete o estágio de farm escolhido, recua/cura com vida baixa e enfrenta o Guardião com sobrevivência prioridade; descanso no santuário preserva a wave e o HP dos mortos (recuo estratégico, sem loop) e morte reinicia o estágio da wave 1. Esta entrega adiciona <b>12 testes da Etapa 5</b> (dados/desbloqueio, waves/recompensa sem duplicar, proporcionalidade/farm, seleção, chefe e repetição, persistência/saneamento/reconciliação, painel/HUD/G, autopiloto avançando, autopiloto farmando, autopiloto nas waves/chefe, integração com inventário/atributos/habilidades e suspensão/bloqueio durante o chefe), totalizando <b>149 automatizados + 6 manuais</b>. Talentos e offline <b>não</b> foram implementados — aguardam aprovação para a próxima etapa.</p>
+      <p><b>NEXUS IDLE · Etapa de polimento e correção de bugs.</b> Baseline registrada antes da etapa: <b>149/149 testes automatizados aprovados</b> + 6 manuais não executados. Sobre o projeto existente, sem reconstruir nem duplicar sistemas: <b>painéis/modais contidos na tela</b> em desktop, tablet e celular, com cabeçalho e FECHAR fixos e rolagem interna independente (sem arrastar o cenário e sem remover informações); <b>pausa central de janelas modais</b> (<i>ModalPause</i>) — abrir qualquer painel congela autopiloto, ataques, movimentação, alvos, waves, chefe, loot e recompensas, fechar restaura exatamente o estado anterior (AUTO ligado retoma, desligado permanece, transição entre painéis sem pausa duplicada, estágio/wave nunca reiniciados); <b>controles touch só com toque real</b> como ponteiro primário (desktop sem touchscreen esconde, celular/tablet exibe, teclado/mouse intactos); <b>HUD com números reais</b> de vida, energia, XP e nível atualizando na hora e objetivo mais legível, sem segunda HUD; <b>contador de itens auditado e corrigido</b> — o selo ITENS ·N conta itens novos ainda na mochila (o bug era o autopiloto equipar na hora e o selo continuar contando, gerando ITENS ·1 com MOCHILA 0/40; equipados e loot no chão ficam fora da conta, sem inventar/apagar itens nem mudar drops); <b>flash de dano/morte recortado na linha dos pés</b>, sem vazar abaixo do chão/plataforma e preservando efeitos e animações; <b>inicialização sem tela branca</b>, com tela na identidade NEXUS, progresso real dos recursos e menu liberado só com tudo pronto (falhas avisadas, sem atraso artificial). Balanceamento, XP, atributos, drops, raridades, estágios, save, região, narrativa e arte preservados. Esta entrega adiciona <b>10 testes de polimento</b> (estrutura/contenção dos painéis, pausa central e transições, onda congelada na consulta, detecção touch, HUD numérica imediata, objetivo legível, coerência do contador, flash no limite do chão por pixels, carregamento e save após as correções), totalizando <b>159 automatizados + 6 manuais</b>. Talentos e offline <b>não</b> foram implementados — aguardam aprovação para a próxima etapa.</p>
       <p><b>Regras da suíte.</b> Nenhum teste é aprovado sem ser executado; falhas nunca são escondidas e vêm classificadas como <span class="sev CRITICO">CRÍTICO</span> <span class="sev ALTO">ALTO</span> <span class="sev MEDIO">MÉDIO</span> <span class="sev BAIXO">BAIXO</span>, com local, passos, esperado, encontrado, causa provável e correção recomendada. O QA não corrige nada automaticamente — ele aponta o que precisa ser corrigido.</p>
     </details>
     <h3>HISTÓRICO DE EXECUÇÕES</h3>
@@ -832,7 +879,7 @@ const G={
  flags:{}, kills:0, deaths:0, essence:0, fragCount:0,
  respawn:{x:300,y:780}, interactTarget:null, toastT:0, slowmo:0, flash:0,
  objective:'', started:false, wallHintCd:0, saveCd:0,
- loot:[], lootNew:0, lootFullMsgT:-99, // Etapa 4: loot no chão (sessão)
+ loot:[], lootNew:0, lootNewIds:[], lootFullMsgT:-99, // Etapa 4: loot no chão + selo de novos (sessão)
  stageRun:null,stageZoneIdx:0,stageRestartWave:0,stageRestartT:0 // Etapa 5: wave atual (sessão)
 };
 const P={ // Cael
@@ -1180,7 +1227,24 @@ function lootFeedback(item,x,y,prefix){
    '. Abra ITENS (Tab ou I) para equipar.',5200);}
 function addToInventory(item){ // direto na mochila (chefe); false se cheia
  if(IDLE.inventory.length>=INV_CAP)return false;
- IDLE.inventory.push(item);G.lootNew=(G.lootNew||0)+1;return true;}
+ IDLE.inventory.push(item);
+ // Polimento (auditoria ITENS × MOCHILA): o selo conta itens novos
+ // AINDA na mochila, por id — se o autopiloto equipar na hora (ou o
+ // item for vendido), ele sai da conta; loot no chão nunca contou.
+ if(!Array.isArray(G.lootNewIds))G.lootNewIds=[];
+ if(!G.lootNewIds.includes(item.id))G.lootNewIds.push(item.id);
+ syncLootBadge();return true;}
+// Recalcula o selo ITENS ·N a partir da mochila real: N = itens
+// novos (não vistos no inventário) ocupando espaço na mochila.
+// Equipados e itens no chão ficam fora; ids de itens que saíram do
+// jogo (vendidos) são podados para nunca ressuscitar a contagem.
+function syncLootBadge(){
+ if(!Array.isArray(G.lootNewIds))G.lootNewIds=[];
+ const inBag=new Set(IDLE.inventory.map(i=>i.id));
+ const equipped=new Set(SLOT_IDS.map(s=>IDLE.equipment[s]&&IDLE.equipment[s].id));
+ G.lootNewIds=G.lootNewIds.filter(id=>inBag.has(id)||equipped.has(id));
+ G.lootNew=G.lootNewIds.filter(id=>inBag.has(id)).length;
+ return G.lootNew;}
 // Rola o drop de um abate. Chamado uma única vez por killEnemy
 // (guarda anti-duplicação lá). Chefe: 2 garantidos raro+ (+50% um
 // terceiro), direto na mochila — recompensa proporcional e segura;
@@ -4442,25 +4506,30 @@ function drawArt(g,frame,x,feetY,face,o){
  if(!im||!im.complete||!im.naturalWidth)return false;
  const a=def.frames[frame],sc=def.scale*(o.scaleMul||1);
  const flip=(face||1)*def.native;
- ctx.save();ctx.translate(x,feetY);
- if(o.tilt)ctx.rotate(o.tilt);
- ctx.scale(flip*(o.squashX||1),o.squashY||1);
  const baseAlpha=o.alpha==null?1:o.alpha;
+ // Polimento: flash de dano/morte e rim-light recortados na linha
+ // dos pés (espaço de tela, antes de inclinar/escalar) — a silhueta
+ // clara nunca vaza para baixo do chão/plataforma, mesmo com o
+ // corpo tombando na morte. Sprite e animações ficam intactos.
+ const drawLayer=(img,alpha,dx,dy,clipFeet)=>{
+  ctx.save();ctx.translate(x,feetY);
+  if(clipFeet){ctx.beginPath();ctx.rect(-700,-1200,1400,1202);ctx.clip();}
+  if(o.tilt)ctx.rotate(o.tilt);
+  ctx.scale(flip*(o.squashX||1),o.squashY||1);
+  ctx.globalAlpha=alpha;
+  ctx.drawImage(img,-a[0]*sc+(dx||0),-a[1]*sc+(dy||0),
+   im.naturalWidth*sc,im.naturalHeight*sc);
+  ctx.restore();};
  // rim-light azulado/dourado: silhueta deslocada atrás do sprite,
  // como a luz das rosáceas e lampiões recortando a armadura
  if(o.rim){
   const rimImg=(o.rim==='gold'?artGold:artTeal)[g+'-'+frame];
-  if(rimImg){ctx.globalAlpha=baseAlpha*(o.rimAlpha||.34);
-   ctx.drawImage(rimImg,-a[0]*sc-2.2*flip,-a[1]*sc-1.6,
-    im.naturalWidth*sc,im.naturalHeight*sc);}
+  if(rimImg)drawLayer(rimImg,baseAlpha*(o.rimAlpha||.34),-2.2*flip,-1.6,true);
  }
- ctx.globalAlpha=baseAlpha;
- ctx.drawImage(im,-a[0]*sc,-a[1]*sc,im.naturalWidth*sc,im.naturalHeight*sc);
- if(o.flash>0&&artWhite[g+'-'+frame]){
-  ctx.globalAlpha=Math.min(1,o.flash)*.8;
-  ctx.drawImage(artWhite[g+'-'+frame],-a[0]*sc,-a[1]*sc,
-   im.naturalWidth*sc,im.naturalHeight*sc);}
- ctx.restore();ctx.globalAlpha=1;return true;
+ drawLayer(im,baseAlpha,0,0,false);
+ if(o.flash>0&&artWhite[g+'-'+frame])
+  drawLayer(artWhite[g+'-'+frame],Math.min(1,o.flash)*.8,0,0,true);
+ ctx.globalAlpha=1;return true;
 }
 function glowDot(x,y,r,color,alpha){
  const g=ctx.createRadialGradient(x,y,1,x,y,r);
@@ -5388,15 +5457,7 @@ function drawCaelSprite(frame,x,y,pose,alphaMul,primary){
  if(!im||!im.complete||!im.naturalWidth)return false;
  const a=def.frames[frame],sc=def.scale;
  const W=im.naturalWidth*sc,H=im.naturalHeight*sc;
- ctx.save();
- ctx.translate(x+pose.dx*P.face,y+pose.bob-pose.pivotY);
- ctx.rotate(pose.tilt+pose.roll);
- ctx.translate(0,pose.pivotY);
- ctx.scale(P.face*pose.sqx,pose.sqy);
  const alpha=pose.alpha*(alphaMul==null?1:alphaMul);
- const rimImg=primary?(pose.rim==='gold'?artGold:artTeal)['cael-'+frame]:null;
- if(rimImg){ctx.globalAlpha=alpha*pose.rimAlpha;
-  ctx.drawImage(rimImg,-a[0]*sc-2.2*P.face,-a[1]*sc-1.6,W,H);}
  const bands=14,srcH=im.naturalHeight/bands;
  const drawBands=(img,al)=>{
   ctx.globalAlpha=al;
@@ -5408,10 +5469,26 @@ function drawCaelSprite(frame,x,y,pose,alphaMul,primary){
    ctx.drawImage(img,0,i*srcH,im.naturalWidth,srcH+1,
     -a[0]*sc+warp-(dw-W)/2,-a[1]*sc+i*H/bands,dw,H/bands+1);
   }};
- drawBands(im,alpha);
+ // Polimento: rim/flash recortados na linha dos pés em espaço de
+ // tela (antes de girar/escalar), como em drawArt — a silhueta
+ // clara nunca vaza para baixo do chão/plataforma.
+ const layer=(clip,fn)=>{
+  ctx.save();
+  if(clip){ctx.beginPath();
+   ctx.rect(-200,-1200,VW+400,1200+y+pose.bob+2);ctx.clip();}
+  ctx.translate(x+pose.dx*P.face,y+pose.bob-pose.pivotY);
+  ctx.rotate(pose.tilt+pose.roll);
+  ctx.translate(0,pose.pivotY);
+  ctx.scale(P.face*pose.sqx,pose.sqy);
+  fn();ctx.restore();};
+ const rimImg=primary?(pose.rim==='gold'?artGold:artTeal)['cael-'+frame]:null;
+ if(rimImg)layer(true,()=>{ctx.globalAlpha=alpha*pose.rimAlpha;
+  ctx.drawImage(rimImg,-a[0]*sc-2.2*P.face,-a[1]*sc-1.6,W,H);});
+ layer(false,()=>drawBands(im,alpha));
  if(pose.flash>0&&artWhite['cael-'+frame])
-  drawBands(artWhite['cael-'+frame],Math.min(1,pose.flash)*.8*alpha);
- ctx.restore();ctx.globalAlpha=1;return true;
+  layer(true,()=>drawBands(artWhite['cael-'+frame],
+   Math.min(1,pose.flash)*.8*alpha));
+ ctx.globalAlpha=1;return true;
 }
 function drawCael(cam,t){
  const x=P.x+P.w/2-cam.x,y=P.y+P.h-cam.y; // pés
@@ -6435,7 +6512,20 @@ function drawLoot(cam,t){
    ctx.restore();}}}
 
 /* ---------------- HUD / menus ---------------- */
+// Polimento: números reais de vida/energia/XP/nível, atualizados na
+// hora (cache por texto para não forçar layout a cada quadro).
+const hudNumCache={};
+function setHudNum(id,text){
+ if(hudNumCache[id]===text)return;hudNumCache[id]=text;
+ const el=$(id);if(el)el.textContent=text;}
+function updateHudNumbers(){
+ setHudNum('hpNum',Math.max(0,Math.ceil(P.hp))+'/'+P.maxHp);
+ setHudNum('enNum',Math.max(0,Math.floor(P.en))+'/'+P.maxEn);
+ setHudNum('xpNum','XP '+Math.floor(IDLE.xp)+'/'+xpForLevel(IDLE.level));
+ setHudNum('level',String(IDLE.level));
+}
 function updateHUD(){
+ updateHudNumbers();
  $('hpbar').style.transform='scaleX('+clamp(P.hp/P.maxHp,0,1)+')';
  $('hpghost').style.transform='scaleX('+clamp(P.hp/P.maxHp,0,1)+')';
  $('enbar').style.transform='scaleX('+clamp(P.en/P.maxEn,0,1)+')';
@@ -6455,10 +6545,16 @@ function updateHUD(){
  if(bau){bau.textContent=IDLE.auto.combat?'AUTO ●':'AUTO ○';
   bau.classList.toggle('on',!!IDLE.auto.combat);
   bau.setAttribute('aria-pressed',IDLE.auto.combat?'true':'false');}
- // Etapa 4: loot novo coletado chama atenção no botão ITENS
+ // Etapa 4 + polimento: selo = itens novos ainda na mochila
+ // (coerente com MOCHILA X/40; equipado/chão não entram na conta)
+ syncLootBadge();
  const binv=$('btnInv');
  if(binv){binv.textContent='ITENS'+(G.lootNew>0?' ·'+G.lootNew:'');
-  binv.classList.toggle('has-loot',G.lootNew>0);}
+  binv.classList.toggle('has-loot',G.lootNew>0);
+  binv.title='Inventário e equipamentos (Tab ou I) — mochila '+
+   IDLE.inventory.length+'/'+INV_CAP+
+   (G.lootNew>0?' · '+G.lootNew+' item(ns) novo(s) na mochila':'')+
+   ' — loot, raridade, equipar e vender';}
  const bst=$('btnStages');
  if(bst){const info=stageRunInfo();
   bst.textContent='EST '+IDLE.stage.current;
@@ -6477,13 +6573,56 @@ function updateHUD(){
  }
  updateSkillBar(); // Etapa 3: custo/recarga/estado das habilidades
 }
+/* ---------- Pausa central de janelas modais (polimento) ----------
+   Um único controle para todos os painéis: ao abrir qualquer janela
+   modal (atributos, estágios, inventário, habilidades, mapa,
+   santuário, pausa, como jogar, confirmação, morte, vitória e QA),
+   o mundo congela — autopiloto, ataques, movimentação automática,
+   seleção de alvos, waves, chefe, loot e recompensas param; só
+   elementos puramente visuais (partículas, textos, ambiente)
+   continuam. A suspensão é de execução: IDLE.auto.combat NÃO é
+   alterado, então ao fechar o último painel o estado anterior é
+   restaurado exatamente (AUTO ligado retoma, desligado permanece;
+   ligar/desligar dentro do painel é escolha do jogador e vale).
+   Transição entre painéis não gera pausa/retomada duplicada:
+   openOverlay fecha os demais e abre o novo atomicamente, e o
+   sincronizador só conta transições reais (fechado→aberto e
+   aberto→fechado). Estágio/wave/inimigos nunca são reiniciados. */
+const ModalPause={active:false,openId:null,autoWasOn:false,
+ pauses:0,resumes:0,lastRestore:null};
+function syncModalPause(){
+ const ov=document.querySelector('.overlay.open:not(#title)');
+ const now=!!ov;
+ if(now&&!ModalPause.active){
+  ModalPause.active=true;ModalPause.pauses++;
+  ModalPause.autoWasOn=!!IDLE.auto.combat;
+ }else if(!now&&ModalPause.active){
+  ModalPause.active=false;ModalPause.resumes++;
+  ModalPause.lastRestore={autoWasOn:ModalPause.autoWasOn,
+   autoNow:!!IDLE.auto.combat};
+ }
+ ModalPause.openId=ov?ov.id:null;
+ return ModalPause.active;
+}
+function modalPaused(){return syncModalPause()}
+// O mundo só avança sem janela modal; as telas de morte/vitória são
+// a única exceção parcial (retorno automático do autopiloto), e
+// mesmo nelas um painel por cima congela tudo.
+function modalWorldFrozen(){
+ if(!syncModalPause())return false;
+ const ov=gameOverlay();
+ return !(ov&&(ov.id==='death'||ov.id==='victory'));
+}
 function openOverlay(id){
  // B5: um overlay por vez (titulo e painel QA sao camadas proprias)
  document.querySelectorAll('.overlay.open').forEach(o=>{
   if(o.id!==id&&o.id!=='title'&&o.id!=='qaov')o.classList.remove('open')});
  $(id).classList.add('open');G.overlay=id;
+ const sc=$(id).querySelector('.panelScroll');if(sc)sc.scrollTop=0;
+ syncModalPause();
  const b=$(id).querySelector('button');if(b)b.focus({preventScroll:true});}
 function closeOverlay(id){$(id).classList.remove('open');if(G.overlay===id)G.overlay=null;
+ syncModalPause();
  // B5: nao deixar foco retido em botao oculto (Enter o reativaria em jogo)
  const ae=document.activeElement;
  if(ae&&ae.blur&&$(id).contains(ae))ae.blur();}
@@ -6557,8 +6696,10 @@ function escHtml(v){return String(v==null?'':v)
 // mochila com teto visível, detalhe com comparação e ações reais
 // (equipar/desequipar/vender). As relíquias da jornada seguem abaixo.
 function refreshInventory(){
+ syncLootBadge();
  $('invCount').textContent='Mochila '+IDLE.inventory.length+'/'+INV_CAP+
-  (IDLE.inventory.length>=INV_CAP?' · CHEIA':'');
+  (IDLE.inventory.length>=INV_CAP?' · CHEIA':'')+
+  (G.lootNew>0?' · '+G.lootNew+' novo(s)':'');
  $('invEssence').textContent='Essência ◆ '+G.essence;
  $('btnSellCommon').disabled=
   !IDLE.inventory.some(i=>i.rarity==='comum');
@@ -6586,7 +6727,9 @@ function refreshInventory(){
   bag+='<button class="itemCell r-'+item.rarity+
    (invSelId===item.id?' sel':'')+'" data-act="select" data-id="'+item.id+
    '" title="'+escHtml(item.name)+' ('+r.name+')" style="border-color:'+
-   r.color+';color:'+r.color+'">'+SLOT_DEFS[item.slot].icon+
+   r.color+';color:'+r.color+'">'+
+   (G.lootNewIds.includes(item.id)?'<span class="newDot" title="Item novo"></span>':'')+
+   SLOT_DEFS[item.slot].icon+
    '<span class="ilvl">'+item.level+'</span></button>';}
  $('invBag').innerHTML=bag;
  $('invEmpty').textContent=IDLE.inventory.length?'':'Mochila vazia — '+
@@ -6644,9 +6787,11 @@ function refreshInventory(){
   '</b> · Inimigos derrotados <b>'+G.kills+'</b> · Mortes <b>'+G.deaths+'</b> · Ciclo <b>'+G.cycle+'</b>';
 }
 function openInventory(){
- G.lootNew=0;invMsg='';
+ invMsg='';
  if(!findBagItem(invSelId)&&!equippedItem(invSelId))invSelId=null;
- refreshInventory();updateHUD();
+ // mostra os pontos de "novo" nesta abertura e só então limpa o selo
+ refreshInventory();
+ G.lootNewIds=[];G.lootNew=0;updateHUD();
  openOverlay('inventory');
 }
 function openMap(){
@@ -6808,8 +6953,30 @@ addEventListener('wheel',e=>{
  if(Math.abs(wheelAcc)>=40){
   input.press(wheelAcc>0?'weapon':'weaponPrev');wheelAcc=0;}
 },{passive:false});
-// toque
-if(matchMedia('(pointer:coarse)').matches||'ontouchstart'in window)document.body.classList.add('touch');
+// toque (polimento): controles virtuais só com toque real como
+// ponteiro primário — celular/tablet (pointer:coarse) exibem;
+// desktop sem touchscreen (pointer:fine) esconde, mesmo que o
+// navegador exponha 'ontouchstart' (notebooks híbridos). Se um
+// aparelho híbrido for usado pelo toque, o primeiro toque real
+// revela os controles; teclado e mouse não mudam.
+const coarsePointer=matchMedia('(pointer:coarse)');
+function touchCapable(){
+ return coarsePointer.matches&&
+  ((navigator.maxTouchPoints||0)>0||'ontouchstart'in window);
+}
+function applyTouchControls(){
+ document.body.classList.toggle('touch',touchCapable());
+}
+applyTouchControls();
+if(coarsePointer.addEventListener)
+ coarsePointer.addEventListener('change',applyTouchControls);
+addEventListener('pointerdown',e=>{
+ // só revela em aparelho que realmente tem touchscreen
+ // (maxTouchPoints>0); toque sintético sem hardware não conta
+ if(e.pointerType==='touch'&&(navigator.maxTouchPoints||0)>0&&
+  !document.body.classList.contains('touch'))
+  document.body.classList.add('touch');
+},{passive:true});
 const isTouch=()=>document.body.classList.contains('touch');
 document.querySelectorAll('.tbtn').forEach(btn=>{
  const k=btn.dataset.k;
@@ -6835,6 +7002,7 @@ function enterGame(){
  if(document.activeElement&&document.activeElement.blur)document.activeElement.blur();
  $('title').classList.remove('open');
  closeOverlay('victory');closeOverlay('pause');closeOverlay('confirm');
+ syncModalPause();
  $('hud').classList.add('on');$('touch').classList.add('playing');
  updateHUD();
 }
@@ -6870,12 +7038,11 @@ function continueGame(){
 let pendingConfirm=null;
 function askRestart(returnTo){
  pendingConfirm={returnTo:returnTo||null};
- if(returnTo)closeOverlay(returnTo);
- openOverlay('confirm');
+ openOverlay('confirm'); // fecha o painel anterior atomicamente
 }
 function cancelRestart(){
- closeOverlay('confirm');
  if(pendingConfirm&&pendingConfirm.returnTo)openOverlay(pendingConfirm.returnTo);
+ else closeOverlay('confirm');
  pendingConfirm=null;
 }
 $('btnConfirmYes').onclick=()=>{pendingConfirm=null;closeOverlay('confirm');startGame(false)};
@@ -6886,7 +7053,7 @@ $('btnStart').onclick=()=>{
  if(readSave())askRestart(null);else startGame(false);
 };
 $('btnHow').onclick=()=>{AudioSys.start();openOverlay('howto')};
-$('btnHow2').onclick=()=>{closeOverlay('pause');openOverlay('howto')};
+$('btnHow2').onclick=()=>{openOverlay('howto')}; // transição atômica: sem pausa duplicada
 $('btnRestart').onclick=()=>askRestart('pause');
 $('btnRespawn').onclick=()=>respawn();
 $('btnExplore').onclick=()=>{closeOverlay('victory');G.mode='play';saveGame()};
@@ -6897,8 +7064,8 @@ $('btnPause').onclick=()=>{if(G.mode==='play'&&!gameOverlay()){
 $('btnAuto').onclick=()=>{if(G.mode==='play'&&!gameOverlay())toggleAutoCombat()};
 $('btnAuto2').onclick=()=>{toggleAutoCombat()};
 $('btnSkills').onclick=()=>{if(G.mode==='play'&&!gameOverlay())openSkills()};
-$('btnSkills2').onclick=()=>{closeOverlay('pause');openSkills()};
-$('btnSkills3').onclick=()=>{closeOverlay('inventory');openSkills()};
+$('btnSkills2').onclick=()=>{openSkills()};
+$('btnSkills3').onclick=()=>{openSkills()};
 $('btnSwapSkills').onclick=()=>setSwapForSkills(!IDLE.auto.swapForSkills);
 $('btnSkillsReset').onclick=()=>resetSkillConfig();
 $('skillList').addEventListener('click',e=>{
@@ -6923,15 +7090,15 @@ $('skillList').addEventListener('input',e=>{
  updateSkillBar();if(G.started)saveGame();
 });
 $('btnAttrs').onclick=()=>{if(G.mode==='play'&&!gameOverlay())openAttrs()};
-$('btnAttrs2').onclick=()=>{closeOverlay('pause');openAttrs()};
-$('btnAttrs3').onclick=()=>{closeOverlay('inventory');openAttrs()};
+$('btnAttrs2').onclick=()=>{openAttrs()};
+$('btnAttrs3').onclick=()=>{openAttrs()};
 document.querySelectorAll('.attrAdd').forEach(b=>b.onclick=()=>spendPoint(b.dataset.attr));
 $('btnRespec').onclick=()=>respecAttrs();
 $('btnMap').onclick=()=>{if(G.mode==='play'&&!gameOverlay())openMap()};
 $('btnInv').onclick=()=>{if(G.mode==='play'&&!gameOverlay())openInventory()};
-$('btnInv2').onclick=()=>{closeOverlay('pause');openInventory()};
+$('btnInv2').onclick=()=>{openInventory()};
 $('btnStages').onclick=()=>{if(G.mode==='play'&&!gameOverlay())openStages()};
-$('btnStages2').onclick=()=>{closeOverlay('pause');openStages()};
+$('btnStages2').onclick=()=>{openStages()};
 $('btnStagesAuto').onclick=()=>{toggleAutoCombat();refreshStages()};
 $('stageList').addEventListener('click',e=>{
  const b=e.target.closest&&e.target.closest('button[data-stage]');
@@ -7040,15 +7207,17 @@ function frame(ts){
  if(G.slowmo>0){G.slowmo-=dt;dt*=.35}
  if(G.hitstop>0){G.hitstop-=dt;dt*=.08} // impacto com peso, sem travar o jogo
  G.time+=dt;
- const playing=G.mode==='play'&&!anyOverlay();
- if(playing)updateWorld(dt);
+ // Pausa central: com janela modal aberta o mundo não avança
+ // (sem ataques, movimento, alvos, waves, chefe ou recompensas).
+ const playing=G.mode==='play'&&!modalPaused();
+ if(playing){updateWorld(dt);updateHudNumbers()}
  else if(G.mode==='title'){
   // câmera panorâmica atrás do título
   G.cam.x=140+Math.sin(G.time*.07)*130;G.cam.y=300+Math.sin(G.time*.11)*26;
   G.enemies.forEach(e=>{e.t+=dt});
- }else{
-  // morto/vitória/menus: partículas continuam; o autopiloto retorna
-  // ao santuário / continua explorando sozinho após a tela
+ }else if(!modalWorldFrozen()){
+  // morto/vitória (sem painel por cima): partículas continuam; o
+  // autopiloto retorna ao santuário / continua explorando sozinho
   if(G.boss)updateBoss(dt);
   autoDeathTick(dt);
  }
@@ -7087,6 +7256,97 @@ function frame(ts){
  input.pressed={};
  render();
 }
+/* ---------- Estrutura dos painéis (polimento) ----------
+   Monta cabeçalho fixo + área de rolagem interna + rodapé fixo
+   (FECHAR) em cada painel existente, sem remover informação:
+   o primeiro <h2> vira cabeçalho; o botão final de fechar/voltar
+   vira rodapé; todo o restante rola por dentro. No painel QA, o
+   cabeçalho inclui os botões de ação (FECHAR sempre acessível). */
+function structurePanels(){
+ document.querySelectorAll('.overlay .panel').forEach(panel=>{
+  if(panel.dataset.structured)return;
+  const ov=panel.parentElement;
+  const kids=Array.from(panel.children);
+  let headKids=[],footKids=[];
+  if(ov.id==='qaov'){
+   headKids=kids.slice(0,3); // título, subtítulo e botões (FECHAR)
+  }else{
+   if(kids[0]&&kids[0].tagName==='H2')headKids=[kids[0]];
+   const last=kids[kids.length-1];
+   if(last&&(last.hasAttribute('data-close')||
+     last.id==='btnConfirmNo'||last.id==='btnRespawn'))
+    footKids=[last];
+  }
+  const bodyKids=kids.filter(k=>
+   !headKids.includes(k)&&!footKids.includes(k));
+  const head=document.createElement('div');head.className='panelHead';
+  const scroll=document.createElement('div');scroll.className='panelScroll';
+  scroll.tabIndex=0;scroll.setAttribute('role','region');
+  const title=headKids.find(k=>k.tagName==='H2');
+  if(title)scroll.setAttribute('aria-label',title.textContent.trim());
+  headKids.forEach(k=>head.appendChild(k));
+  bodyKids.forEach(k=>scroll.appendChild(k));
+  panel.appendChild(head);panel.appendChild(scroll);
+  if(footKids.length){
+   const foot=document.createElement('div');foot.className='panelFoot';
+   footKids.forEach(k=>foot.appendChild(k));
+   panel.appendChild(foot);
+  }
+  panel.dataset.structured='1';
+ });
+}
+structurePanels();
+
+/* ---------- Inicialização sem tela branca (polimento) ----------
+   A tela #boot (identidade NEXUS) cobre o primeiro quadro e o
+   menu só é liberado quando os recursos essenciais (sprites +
+   cenário) terminam de carregar — sem atraso artificial. Falha
+   de recurso não é escondida: é listada no menu e o desenho
+   reserva assume onde faltar arte. Recurso travado por mais de
+   10s conta como falha avisada, para nunca prender o jogador. */
+const BOOT={total:0,settled:0,failed:[],ready:false};
+function initBoot(){
+ const entries=Object.keys(artImg).map(k=>[k,artImg[k]]);
+ entries.push(['cidade-devotos-bg',bgImg]);
+ BOOT.total=entries.length;
+ const bar=$('bootBar'),status=$('bootStatus');
+ const update=()=>{
+  const pct=BOOT.total?Math.round(BOOT.settled/BOOT.total*100):100;
+  if(bar)bar.style.width=pct+'%';
+  if(status)status.textContent='Despertando a Cidade dos Devotos… '+
+   BOOT.settled+'/'+BOOT.total+' recursos';
+  if(BOOT.settled>=BOOT.total&&!BOOT.ready){
+   BOOT.ready=true;
+   ['btnContinue','btnStart','btnHow','btnQA'].forEach(id=>{
+    const b=$(id);if(b)b.disabled=false;});
+   if(BOOT.failed.length){
+    const w=$('bootWarn');
+    if(w){w.style.display='block';
+     w.textContent='⚠ '+BOOT.failed.length+
+      ' recurso(s) visual(is) não carregaram ('+
+      BOOT.failed.join(', ')+
+      '). O jogo usa o desenho reserva onde faltar arte.';}
+   }
+   const boot=$('boot');
+   if(boot){boot.classList.add('done');
+    setTimeout(()=>{boot.style.display='none'},400);}
+  }
+ };
+ entries.forEach(([name,im])=>{
+  let done=false;
+  const settle=ok=>{if(done)return;done=true;BOOT.settled++;
+   if(!ok)BOOT.failed.push(name);update();};
+  if(im.complete)settle(im.naturalWidth>0);
+  else{
+   im.addEventListener('load',()=>settle(true));
+   im.addEventListener('error',()=>settle(false));
+   setTimeout(()=>settle(!!(im.complete&&im.naturalWidth>0)),10000);
+  }
+ });
+ update();
+}
+initBoot();
+
 /* ---------------- Início ---------------- */
 resetWorld(false);
 G.mode='title';
@@ -7100,6 +7360,9 @@ window.NEXUS={G,P,input,WEAPONS,ENEMY_TYPES,ART,artImg,bgImg,AudioSys,KEYMAP,
  damageEnemy,killEnemy,hurtPlayer,playerDie,startAttack,specialAttack,weaponDef,attackHitbox,caelGrip,CAEL_GRIP,caelPose,updateCaelAnim,resetCaelCloth,CAEL_ANIM_VERSION,MOUSEMAP,aimAtMouse,
  findInteract,openChest,pullLever,openShrine,buyUpgrade,upCost,openInventory,openMap,
  openOverlay,closeOverlay,anyOverlay,updateHUD,updateObjective,updateBossBar,render,
+ ModalPause,syncModalPause,modalPaused,modalWorldFrozen,
+ touchCapable,isTouch,syncLootBadge,updateHudNumbers,BOOT,drawArt,structurePanels,
+ viewSize:function(){return{VW:VW,VH:VH,RES:RES}},
  refreshTitleSave,refreshShrine,updateVisited,collectCore,hasLineOfSight,UP_CAPS,SAVE_KEY,
  IDLE,SAVE_VERSION,LEGACY_SAVE_KEY,migrateSave,sanitizeIdle,defaultIdle,resetIdle,
  xpForLevel,gainXp,xpForKill,spendPoint,respecAttrs,recomputeStats,openAttrs,refreshAttrs,
@@ -10303,6 +10566,315 @@ T('b8-mapa-catedral','regressao','B8 · Mapa revelando Catedral/baú das Asas an
  return 'catedral oculta no chão (g='+gBefore+') → revelada no alto (g='+gAfter+')';});
 
 /* ===== TESTES MANUAIS (nunca aprovados pela automação) ===== */
+/* ===== POLIMENTO E CORREÇÃO DE BUGS (painéis, pausa do AUTO,
+   touch, HUD numérica, contador de itens, flash, carregamento) ===== */
+T('polish-paineis-estrutura','sistemas','Polimento: painéis contidos na tela, cabeçalho/FECHAR fixos e rolagem interna','CRITICO','Todos os painéis modais (DOM)',
+ 'Abrir atributos, estágios, inventário, habilidades, mapa, santuário, pausa, como jogar, confirmação e morte; medir retângulo, cabeçalho, rolagem e botão de fechar.',
+ 'Painel estourando a tela ou FECHAR fora do alcance sem rolar.',
+ 'Verificar structurePanels() e o CSS .panel/.panelHead/.panelScroll/.panelFoot.',function(){
+ setup(300);
+ var ids=['attrs','stages','inventory','skills','mapov','shrine','pause','howto','confirm','death'];
+ var checked=[];
+ ids.forEach(function(id){
+  if(id==='inventory')N.openInventory();
+  else if(id==='attrs')N.openAttrs();
+  else if(id==='stages')N.openStages();
+  else if(id==='skills')N.openSkills();
+  else if(id==='mapov')N.openMap();
+  else if(id==='shrine')N.openShrine(G.region.shrines[0]);
+  else N.openOverlay(id);
+  var panel=$(id).querySelector('.panel');
+  var head=panel.querySelector('.panelHead');
+  var scroll=panel.querySelector('.panelScroll');
+  var foot=panel.querySelector('.panelFoot');
+  assert(head&&scroll,id+' tem cabeçalho fixo e área de rolagem',
+   'head='+!!head+' scroll='+!!scroll);
+  var r=panel.getBoundingClientRect();
+  assert(r.top>=-1&&r.left>=-1&&r.bottom<=innerHeight+1&&r.right<=innerWidth+1,
+   id+' dentro da tela ('+innerWidth+'×'+innerHeight+')',
+   'retângulo '+num(r.left)+','+num(r.top)+'→'+num(r.right)+','+num(r.bottom));
+  assert(getComputedStyle(scroll).overflowY==='auto',
+   id+' com rolagem interna independente',
+   'overflowY='+getComputedStyle(scroll).overflowY);
+  var hr=head.getBoundingClientRect();
+  assert(hr.top>=r.top-1&&hr.bottom<=r.bottom+1&&hr.height>0,
+   id+' cabeçalho visível sem rolar','head '+num(hr.top)+'→'+num(hr.bottom));
+  if(foot){
+   var btn=foot.querySelector('button');
+   var br=btn.getBoundingClientRect();
+   assert(br.top>=0&&br.bottom<=innerHeight+1,
+    id+' FECHAR acessível sem rolar ('+btn.textContent.trim()+')',
+    'botão '+num(br.top)+'→'+num(br.bottom)+' de '+innerHeight);
+  }
+  checked.push(id+(foot?'+rodapé':''));
+  N.closeOverlay(id);
+ });
+ var qaHead=$('qaov').querySelector('.panelHead');
+ assert(qaHead&&qaHead.contains($('qaClose')),
+  'Painel QA com FECHAR no cabeçalho fixo','qaHead='+!!qaHead);
+ return checked.join(' · ')+' · janela '+innerWidth+'×'+innerHeight;});
+T('polish-pausa-transicao','sistemas','Polimento: pausa central do AUTO — abrir/fechar com AUTO ligado e desligado, sem pausa duplicada','CRITICO','ModalPause × painéis (pausa→inventário→atributos)',
+ 'Com AUTO ligado, abrir pausa, transitar para inventário e atributos pelos botões e fechar; repetir com AUTO desligado nos estágios.',
+ 'AUTO continuando com painel aberto, retomada indevida ou pausa duplicada na transição.',
+ 'Verificar ModalPause/syncModalPause, openOverlay atômico e o portão do frame.',function(){
+ setup(300);
+ var qaWasOpen=$('qaov').classList.contains('open');
+ if(qaWasOpen)window.NEXUS_QA.close();
+ try{
+  N.setAutoCombat(true,{silent:true});
+  var p0=N.ModalPause.pauses,r0=N.ModalPause.resumes;
+  N.openOverlay('pause');
+  assert(N.ModalPause.active&&N.ModalPause.pauses===p0+1&&N.ModalPause.autoWasOn===true,
+   'Abrir painel pausa o AUTO (registra estado anterior ligado)',
+   'active='+N.ModalPause.active+' pauses Δ='+(N.ModalPause.pauses-p0));
+  assert(N.modalWorldFrozen()===true,'Mundo congelado com painel aberto',
+   'frozen='+N.modalWorldFrozen());
+  assert(N.updateAutoCombat(DT)===null,'Autopiloto não age com painel aberto',
+   'intenção não nula');
+  $('btnInv2').click();
+  assert($('inventory').classList.contains('open')&&!$('pause').classList.contains('open'),
+   'Transição pausa→inventário troca o painel','inventory aberto');
+  assert(N.ModalPause.pauses===p0+1&&N.ModalPause.resumes===r0,
+   'Transição sem pausa/retomada duplicada',
+   'pauses Δ='+(N.ModalPause.pauses-p0)+' resumes Δ='+(N.ModalPause.resumes-r0));
+  $('btnAttrs3').click();
+  assert($('attrs').classList.contains('open')&&N.ModalPause.pauses===p0+1&&N.ModalPause.resumes===r0,
+   'Transição inventário→atributos sem duplicar','attrs aberto');
+  N.closeOverlay('attrs');
+  assert(!N.ModalPause.active&&N.ModalPause.resumes===r0+1,
+   'Fechar o último painel retoma uma única vez',
+   'resumes Δ='+(N.ModalPause.resumes-r0));
+  assert(N.IDLE.auto.combat===true&&N.ModalPause.lastRestore.autoWasOn===true&&
+   N.ModalPause.lastRestore.autoNow===true,
+   'AUTO ligado antes → continua ligado ao fechar','auto='+N.IDLE.auto.combat);
+  N.setAutoCombat(false,{silent:true});
+  N.openStages();
+  assert(N.ModalPause.active&&N.ModalPause.autoWasOn===false,
+   'Abrir com AUTO desligado registra desligado','autoWasOn='+N.ModalPause.autoWasOn);
+  N.closeOverlay('stages');
+  assert(N.IDLE.auto.combat===false,'AUTO desligado antes → permanece desligado',
+   'auto='+N.IDLE.auto.combat);
+  return 'pausas/retomadas únicas · AUTO restaurado nos dois estados · transições atômicas';
+ }finally{
+  ['pause','inventory','attrs','stages'].forEach(function(id){N.closeOverlay(id)});
+  if(qaWasOpen)window.NEXUS_QA.open();
+ }});
+T('polish-onda-congelada','cenario','Polimento: nenhuma onda/recompensa avança durante a consulta ao painel','CRITICO','Estágio 1-1 × painel de estágios',
+ 'Iniciar o 1-1 com AUTO ligado, abrir o painel e conferir wave, inimigos, essência e XP; fechar e conferir que nada reiniciou.',
+ 'Wave avançando, recompensa processada ou estágio reiniciado ao consultar.',
+ 'Verificar o portão modalWorldFrozen/modalPaused no frame e updateAutoCombat.',function(){
+ setup(300);
+ N.IDLE.stage={current:'1-1',best:'1-1',cleared:[],mode:'advance',completions:{},wave:1};
+ N.setAutoCombat(true,{silent:true});
+ assert(N.startStage('1-1'),'Estágio 1-1 inicia','startStage falhou');
+ var run=G.stageRun,wave=run.wave;
+ var foes=G.enemies.filter(function(e){return e.stageId==='1-1'});
+ var hpSum=foes.reduce(function(a,e){return a+e.hp},0);
+ var ess=G.essence,xp=N.IDLE.xp,inv=N.IDLE.inventory.length;
+ N.openStages();
+ assert(N.modalWorldFrozen()===true,'Consulta congela o mundo','frozen=false');
+ assert(N.updateAutoCombat(DT)===null,'Sem ataques/movimento/alvos durante a consulta',
+  'autopiloto agiu');
+ assert(G.stageRun===run&&G.stageRun.wave===wave,'Wave não avança nem reinicia',
+  'wave '+wave+'→'+(G.stageRun&&G.stageRun.wave));
+ assert(G.enemies.filter(function(e){return e.stageId==='1-1'})
+   .reduce(function(a,e){return a+e.hp},0)===hpSum,'Inimigos intactos durante a consulta',
+  'HP da wave mudou');
+ assert(G.essence===ess&&N.IDLE.xp===xp&&N.IDLE.inventory.length===inv,
+  'Nenhuma recompensa/equipamento processado','essência/XP/mochila mudaram');
+ N.closeOverlay('stages');
+ assert(G.stageRun===run&&G.stageRun.wave===wave&&N.IDLE.auto.combat===true,
+  'Fechar retoma a mesma wave com AUTO ligado','wave reiniciou ou AUTO caiu');
+ N.setAutoCombat(false,{silent:true});
+ return 'wave '+wave+' congelada na consulta e retomada sem reiniciar';});
+T('polish-touch-deteccao','sistemas','Polimento: controles touch só com toque real (desktop esconde, celular exibe)','ALTO','Detecção de ponteiro (pointer:coarse)',
+ 'Conferir a detecção por capacidade de toque e que sem a classe touch os botões somem mesmo em jogo.',
+ 'Botões virtuais poluindo o desktop ou sumindo no celular.',
+ 'Verificar touchCapable()/applyTouchControls e a regra body.touch #touch.playing.',function(){
+ setup(300);
+ var coarse=matchMedia('(pointer:coarse)').matches;
+ var capable=N.touchCapable();
+ assert(capable===(coarse&&((navigator.maxTouchPoints||0)>0||'ontouchstart'in window)),
+  'Detecção = ponteiro primário grosseiro + toque real, sem depender da largura',
+  'capable='+capable+' coarse='+coarse+' maxTouchPoints='+navigator.maxTouchPoints);
+ if(capable)assert(document.body.classList.contains('touch'),
+  'Aparelho com toque exibe os controles','classe touch ausente');
+ var hadTouch=document.body.classList.contains('touch');
+ var touchEl=$('touch'),hadPlaying=touchEl.classList.contains('playing');
+ document.body.classList.remove('touch');touchEl.classList.add('playing');
+ var disp=getComputedStyle(touchEl).display;
+ document.body.classList.toggle('touch',hadTouch);
+ touchEl.classList.toggle('playing',hadPlaying);
+ assert(disp==='none','Sem toque real, controles escondidos mesmo em jogo',
+  'display='+disp);
+ return 'coarse='+coarse+' · maxTouchPoints='+navigator.maxTouchPoints+
+  ' · capaz='+capable+' · escondido sem toque';});
+T('polish-hud-numeros','sistemas','Polimento: HUD com vida/energia/XP/nível numéricos reais e imediatos','ALTO','HUD (DOM)',
+ 'Fixar vida/energia/XP/nível, conferir os números, tomar dano e ganhar XP conferindo a atualização na hora.',
+ 'Barras sem números ou números atrasados em relação ao sistema.',
+ 'Verificar updateHudNumbers/updateHUD e os elementos hpNum/enNum/xpNum/level.',function(){
+ setup(300);
+ P.maxHp=120;P.hp=37.2;P.maxEn=100;P.en=41.9;
+ N.IDLE.level=3;N.IDLE.xp=25;N.updateHUD();
+ assert($('hpNum').textContent==='38/120','Vida atual/máxima no HUD',
+  'hpNum='+$('hpNum').textContent);
+ assert($('enNum').textContent==='41/100','Energia atual/máxima no HUD',
+  'enNum='+$('enNum').textContent);
+ assert($('xpNum').textContent==='XP 25/'+N.xpForLevel(3),
+  'XP atual/necessário no HUD','xpNum='+$('xpNum').textContent);
+ assert($('level').textContent==='3','Nível atual no HUD','level='+$('level').textContent);
+ P.ifr=0;P.dodgeT=0;P.block=false;
+ var hpBefore=Math.ceil(P.hp);
+ N.hurtPlayer(10,P.x+120);
+ assert($('hpNum').textContent===Math.ceil(P.hp)+'/120'&&Math.ceil(P.hp)<hpBefore,
+  'Dano atualiza o número na hora','hpNum='+$('hpNum').textContent);
+ N.gainXp(5);
+ assert($('xpNum').textContent==='XP 30/'+N.xpForLevel(3),
+  'Ganho de XP atualiza o número na hora','xpNum='+$('xpNum').textContent);
+ return 'vida '+$('hpNum').textContent+' · energia '+$('enNum').textContent+
+  ' · '+$('xpNum').textContent+' · Nv '+$('level').textContent;});
+T('polish-objetivo-legivel','sistemas','Polimento: objetivo legível (fonte, contraste e fundo) sem segunda HUD','MEDIO','Objetivo no canto superior direito',
+ 'Medir fonte do texto do objetivo e o fundo/contraste do bloco.',
+ 'Objetivo pequeno e sem contraste sobre o cenário.',
+ 'Verificar o CSS de #objective.',function(){
+ setup(300);N.updateObjective();
+ var cs=getComputedStyle($('objText'));
+ var fs=parseFloat(cs.fontSize);
+ assert(fs>=13,'Fonte do objetivo legível (≥13px nesta resolução)',
+  'fontSize='+cs.fontSize);
+ var bg=getComputedStyle($('objective')).backgroundColor;
+ assert(bg&&bg!=='transparent'&&!/rgba\([^)]*,\s*0\)$/.test(bg),
+  'Objetivo com fundo de contraste','background='+bg);
+ assert(document.querySelectorAll('#objective').length===1&&
+  document.querySelectorAll('#hud').length===1,
+  'Uma única HUD e um único objetivo','HUD duplicada');
+ return 'fonte '+cs.fontSize+' · fundo '+bg+' · texto “'+$('objText').textContent+'”';});
+T('polish-contador-itens','sistemas','Polimento: selo ITENS coerente com a mochila (equipado/chão fora da conta)','CRITICO','Inventário × selo do HUD',
+ 'Coletar item que o autopiloto equipa na hora, coletar outro que fica na mochila, deixar um no chão e abrir o inventário.',
+ 'ITENS ·1 com MOCHILA 0/40 (selo contando item já equipado).',
+ 'Verificar syncLootBadge/addToInventory/openInventory.',function(){
+ setup(300);
+ N.IDLE.inventory=[];N.SLOT_IDS.forEach(function(s){N.IDLE.equipment[s]=null});
+ G.loot=[];G.lootNewIds=[];G.lootNew=0;
+ N.setAutoCombat(true,{silent:true});
+ var strong=N.generateItem({slot:'weapon',rarity:'lendario',level:20});
+ var l1=N.spawnLoot(strong,P.x+17,P.y+20);
+ assert(N.collectLoot(l1)==='collected','Item forte coletado','coleta falhou');
+ assert(N.IDLE.equipment.weapon&&N.IDLE.equipment.weapon.id===strong.id,
+  'Autopiloto equipou a melhoria óbvia','slot arma vazio');
+ assert(N.IDLE.inventory.length===0&&N.syncLootBadge()===0,
+  'Equipado não conta no selo: mochila 0, selo 0',
+  'mochila='+N.IDLE.inventory.length+' selo='+G.lootNew);
+ N.updateHUD();
+ assert($('btnInv').textContent==='ITENS','Botão sem selo fantasma',
+  'botão='+$('btnInv').textContent);
+ var weak=N.generateItem({slot:'weapon',rarity:'comum',level:1});
+ var l2=N.spawnLoot(weak,P.x+17,P.y+20);
+ assert(N.collectLoot(l2)==='collected','Item fraco coletado','coleta falhou');
+ assert(N.IDLE.inventory.length===1&&N.syncLootBadge()===1,
+  'Item novo na mochila conta 1','mochila='+N.IDLE.inventory.length+' selo='+G.lootNew);
+ N.refreshInventory();
+ assert($('invCount').textContent.indexOf('Mochila 1/40')===0,
+  'MOCHILA 1/40 coerente com o selo','invCount='+$('invCount').textContent);
+ var ground=N.generateItem({slot:'ring',rarity:'raro',level:5});
+ N.spawnLoot(ground,P.x+200,P.y+20);
+ assert(N.syncLootBadge()===1,'Item no chão aguardando coleta não conta no selo',
+  'selo='+G.lootNew);
+ N.openInventory();
+ assert(G.lootNew===0&&$('btnInv').textContent==='ITENS',
+  'Abrir o inventário limpa o selo','selo='+G.lootNew);
+ N.closeOverlay('inventory');
+ N.setAutoCombat(false,{silent:true});
+ return 'equipado fora · mochila 1/40 = selo 1 · chão fora · abrir limpa';});
+T('polish-flash-chao','combate','Polimento: flash de dano/morte restrito à plataforma, sem vazar abaixo do chão','ALTO','Renderização (sprites × chão)',
+ 'Renderizar inimigo ferido e tombando na morte sobre o chão e contar pixels brancos abaixo da linha dos pés.',
+ 'Silhueta branca vazando para baixo da plataforma (clipping).',
+ 'Verificar o recorte na linha dos pés em drawArt/drawCaelSprite.',function(){
+ setup(420);
+ var im=N.artImg['devoto-idle'];
+ if(!im||!im.complete||!im.naturalWidth)
+  skip('Sprite do Devoto ainda carregando neste navegador.');
+ var e=enemyOf('devoto');
+ assert(e,'Devoto presente para o teste','sem devoto');
+ G.enemies=[e];G.boss=null;G.particles=[];G.floaters=[];G.loot=[];
+ G.flash=0;G.cam.shake=0;
+ e.x=620;e.y=780-e.h;e.vx=0;e.vy=0;e.face=-1;e.aggro=false;
+ G.cam.x=N.clamp(e.x+e.w/2-N.viewSize().VW/2,0,Math.max(0,G.region.w-N.viewSize().VW));
+ G.cam.y=300;
+ P.x=200;P.y=780-P.h;P.hurtT=0;
+ function whiteBelowFeet(){
+  N.render();
+  var cv=$('game'),vs=N.viewSize();
+  var sx=cv.width/vs.VW,sy=cv.height/vs.VH;
+  var feetY=(e.y+e.h-G.cam.y)*sy;
+  var cx=(e.x+e.w/2-G.cam.x)*sx;
+  var x0=Math.max(0,Math.round(cx-46*sx)),x1=Math.min(cv.width,Math.round(cx+46*sx));
+  var y0=Math.max(0,Math.round(feetY+5*sy)),y1=Math.min(cv.height,Math.round(feetY+44*sy));
+  var data=cv.getContext('2d').getImageData(x0,y0,x1-x0,y1-y0).data;
+  var n=0;
+  for(var i=0;i<data.length;i+=4)
+   if(data[i]>235&&data[i+1]>235&&data[i+2]>235)n++;
+  return n;
+ }
+ e.dead=false;e.hurtT=.18;
+ var hurtWhite=whiteBelowFeet();
+ assert(hurtWhite===0,'Flash de dano não aparece abaixo dos pés',
+  hurtWhite+' pixels brancos abaixo do chão');
+ e.dead=true;e.deathT=.25;e.hurtT=.15;
+ var deathWhite=whiteBelowFeet();
+ assert(deathWhite===0,'Flash da morte (corpo tombando) não vaza abaixo do chão',
+  deathWhite+' pixels brancos abaixo do chão');
+ return 'dano: 0px brancos abaixo dos pés · morte tombando: 0px';});
+T('polish-carregamento','desempenho','Polimento: inicialização sem tela branca, menu só com recursos prontos','ALTO','Tela de inicialização #boot',
+ 'Conferir a tela de inicialização, o progresso real de recursos e a liberação do menu sem esconder falhas.',
+ 'Tela branca inicial ou menu liberado antes dos recursos.',
+ 'Verificar initBoot/BOOT e o #boot no HTML.',function(){
+ var boot=$('boot');
+ assert(boot,'Tela de inicialização na identidade NEXUS existe','sem #boot');
+ assert(N.BOOT.ready===true,'Recursos essenciais concluídos (pronto)',
+  'settled='+N.BOOT.settled+'/'+N.BOOT.total);
+ assert(N.BOOT.settled===N.BOOT.total,'Progresso real completo',
+  N.BOOT.settled+'/'+N.BOOT.total);
+ assert(boot.classList.contains('done')||boot.style.display==='none',
+  'Tela de inicialização saiu após carregar','boot ainda cobrindo');
+ ['btnStart','btnHow','btnQA'].forEach(function(id){
+  assert(!$(id).disabled,'Menu liberado: '+id,id+' desabilitado');});
+ var broken=Object.keys(N.artImg).filter(function(k){
+  var im=N.artImg[k];return im.complete&&!im.naturalWidth}).length+
+  ((N.bgImg.complete&&!N.bgImg.naturalWidth)?1:0);
+ assert(N.BOOT.failed.length>=broken,
+  'Falhas de recurso não são escondidas',
+  'failed='+N.BOOT.failed.length+' quebrados='+broken);
+ if(N.BOOT.failed.length)
+  assert($('bootWarn').style.display==='block',
+   'Aviso de recurso faltante visível no menu','sem aviso');
+ return N.BOOT.settled+'/'+N.BOOT.total+' recursos · falhas avisadas: '+
+  N.BOOT.failed.length;});
+T('polish-save-apos-correcoes','sistemas','Polimento: salvamento e carregamento íntegros após as correções','CRITICO','Save v2 (chave temporária do QA)',
+ 'Salvar com nível/XP, item na mochila, estágio e AUTO ligado; resetar e recarregar conferindo tudo.',
+ 'Correções quebrando o save ou o progresso do jogador.',
+ 'Verificar saveGame/readSave/applySave sem mudança de formato.',function(){
+ setup(300);
+ N.IDLE.level=4;N.IDLE.xp=33;N.IDLE.points=2;
+ var item=N.generateItem({slot:'ring',rarity:'raro',level:6});
+ N.IDLE.inventory=[item];
+ N.IDLE.stage={current:'1-2',best:'1-2',cleared:['1-1'],mode:'advance',
+  completions:{'1-1':1},wave:1};
+ N.setAutoCombat(true,{silent:true});
+ N.saveGame();
+ var saved=N.readSave();
+ assert(saved,'Save gravado e legível','readSave vazio');
+ N.resetWorld(false);
+ N.applySave(saved);
+ assert(N.IDLE.level===4&&N.IDLE.xp===33,'Nível/XP restaurados',
+  'Nv '+N.IDLE.level+' XP '+N.IDLE.xp);
+ assert(N.IDLE.inventory.length===1&&N.IDLE.inventory[0].id===item.id,
+  'Item da mochila restaurado','mochila='+N.IDLE.inventory.length);
+ assert(N.IDLE.stage.current==='1-2'&&N.IDLE.stage.cleared.length===1,
+  'Progresso de estágios restaurado','estágio='+N.IDLE.stage.current);
+ assert(N.IDLE.auto.combat===true,'AUTO restaurado ligado','auto desligado');
+ N.setAutoCombat(false,{silent:true});
+ return 'Nv4 · XP33 · 1 item · estágio 1-2 · AUTO ligado — tudo restaurado';});
 M('manual-sensacao','Sensação e diversão dos controles (jogador humano)','ALTO','Jogo inteiro',
  'Jogar movimentação/combate com mouse + teclado (e toque no celular) e avaliar resposta, peso e diversão.',
  'NÃO EXECUTADO — exige um jogador humano jogando.');
@@ -10363,6 +10935,7 @@ function restore(snap){
  });
  document.querySelectorAll('.overlay').forEach(function(o){
   o.classList.toggle('open',!!snap.overlays[o.id])});
+ if(N.syncModalPause)N.syncModalPause();
  $('hud').classList.toggle('on',snap.hud);
  $('touch').classList.toggle('playing',snap.touch);
  $('bossHud').classList.toggle('on',snap.bossHud);
@@ -10645,8 +11218,10 @@ function runSuite(cat){
 
 /* ---------- abertura, botões e atalhos ---------- */
 function openQA(){$('qaov').classList.add('open');
+ if(N.syncModalPause)N.syncModalPause(); // pausa central também no QA
  var b=$('qaRunAll');if(b)b.focus({preventScroll:true});}
 function closeQA(){$('qaov').classList.remove('open');
+ if(N.syncModalPause)N.syncModalPause();
  if(document.activeElement&&document.activeElement.blur)document.activeElement.blur();}
 function initialPanel(){
  var auto=TESTS.filter(function(t){return !t.manual}).length;
