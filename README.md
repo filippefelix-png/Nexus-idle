@@ -11,6 +11,6 @@ Jogue a versão publicada: https://muse.ai/s/nexus-o-reino-das-maquinas-mortas-x
 - Etapa 2: combate automático + habilidades automáticas/manuais
 - Etapa 3: habilidades configuráveis + autopiloto expert
 - Etapa 4: inventário, equipamentos e raridade
-- Etapa 5: estágios, chefes e recompensas (em andamento)
+- Etapa 5: estágios, chefes e recompensas
 
 QA SYSTEM embutido no jogo (botão QA / F2).

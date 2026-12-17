@@ -641,7 +641,7 @@ body.touch #touch.playing{display:flex}
       <p><b>NEXUS IDLE · Etapa 3 — Habilidades configuráveis.</b> Baseline registrada antes da etapa: <b>102/102 testes automatizados aprovados</b> + 6 manuais não executados. O painel <b>HABILIDADES</b> (tecla <b>H</b>, botão <b>HAB</b>, pausa ou itens) liga/desliga o <b>auto-cast de cada habilidade Nexus por arma</b> (Onda do Nexus, Impacto Sísmico, Tríade de Éter), define a <b>prioridade/ordem de uso</b> (setas ↑ ↓) e a <b>energia mínima</b> para disparar sozinha (0–100% da energia máxima, nunca abaixo do custo de 30 — Espírito e nível, que elevam a energia máxima, elevam o limiar absoluto junto). A <b>barra de habilidades</b> no HUD mostra as três na ordem de prioridade, com custo, recarga do automático por habilidade (2,4s), estado ligado/desligado, equipada e bloqueada; clicar/tocar na equipada usa na hora, em outra obtida equipa. Com <b>trocar de arma pela prioridade</b> ligado, Cael equipa a arma da habilidade prioritária pronta (alvo válido, energia e recarga) e dispara, caindo para a próxima da ordem enquanto a prioritária recarrega; desligado (padrão, como na Etapa 2), só a habilidade da arma equipada dispara sozinha. O <b>uso manual continua livre sempre</b> — auto-cast desligado, energia abaixo do mínimo ou recarga ativa nunca bloqueiam botão direito/F/NEXUS/barra, e o disparo manual não duplica com o automático no mesmo quadro. A configuração vive em <i>IDLE.auto</i> no <b>save v2</b> (saves da Etapa 2, sem configuração, migram para o padrão ligado) e é restaurada ao reabrir; dano das habilidades segue <i>recomputeStats()</i> (Força/nível/santuário) e recompensas seguem <i>killEnemy()</i>, sem duplicação. Esta entrega adiciona <b>8 testes da Etapa 3</b> (liga/desliga por habilidade, prioridade com/sem troca de arma, energia mínima com Espírito, barra/cooldown/clique, persistência e migração da configuração, painel/tecla H, manual coexistindo sem duplicar recompensa e integração com atributos/AUTO/overlay), totalizando <b>110 automatizados + 6 manuais</b>. Inventário/raridade, talentos, estágios e offline <b>não</b> foram implementados — aguardam aprovação para a próxima etapa.</p>
 <p><b>NEXUS IDLE · Ajuste da Etapa 3 — Autopiloto expert (100% automático).</b> Baseline registrada antes do ajuste: <b>110/110 testes automatizados aprovados</b> + 6 manuais não executados. O botão <b>AUTO</b> (tecla <b>T</b>) deixou de ser só combate: Cael joga sozinho como um jogador expert da Cidade dos Devotos, sem teleporte e pelas mesmas física/colisões/funções do jogador. A navegação usa superfícies derivadas dos dados de <i>buildRegion()</i> (chãos, plataformas, plataforma móvel, paredes rachadas, portão e espinhos) com busca de caminho: ele explora, pula e usa o salto duplo das Asas, desce de plataformas, espera a plataforma móvel, <b>procura e abre baús, coleta fragmentos, lê tábuas próximas, quebra paredes rachadas, aciona a alavanca e atravessa o Portão do Éden</b>. Em combate (Etapas 2–3 intactas, habilidades automáticas/configuráveis e manuais) ele <b>esquiva/defende de ataques telegrafados e projéteis, usa elixir</b> quando a vida cai, distribui pontos de atributo e troca de arma quando a situação pede. Com vida/elixires baixos — e antes do chefe — <b>descansa no santuário comprando melhorias</b>; avança até o fim da região, <b>enfrenta o Guardião na arena e ergue o Núcleo</b>; depois continua caçando (descansa para os mortos renascerem e farma de novo). Objetivo ainda inacessível (alavanca sem Asas) é pulado e revisitado quando o requisito existir; objetivo sem progresso é abandonado por um tempo em vez de travar. Comando manual assume na hora e o autopiloto retoma ao soltar; morto, ele retorna ao santuário sozinho. Limites honestos: a navegação conhece a geometria da Região I a partir dos dados da região (não aprende regiões novas sozinho) e ele pode apanhar e até morrer em ciclos azarados — mas se recupera e tenta de novo. Esta entrega adiciona <b>17 testes do autopiloto</b> (baú, fragmento/parede/fosso, Asas, alavanca/portão, santuário/melhorias, elixir, esquiva de telegrafados e de projéteis, sobrevivência com vida baixa, preso/rolamento repetido com recuperação, objetivo inacessível, pontos, manual na navegação, arena/chefe, morte/retorno, farm pós-vitória e <b>playthrough automático completo do Despertar ao Núcleo sem teleporte</b>), totalizando <b>127 automatizados + 6 manuais</b>. Sobrevivência é prioridade máxima: detecção antecipada de telegrafados/projéteis/contato, fuga só para lado livre (sem rolar contra parede/canto/inimigo), intervalo mínimo e histórico de rolamentos com detecção de preso/sem progresso e recuperação (parar de rolar, pular, correr para o lado aberto, abandonar o alvo que encurralou e replanjar), elixir antes do crítico, distância segura conforme a arma (kite da besta, hit-and-run melee com vida baixa) e recuo ao santuário. Com os objetivos da região completos, ele segue em <b>caça/farm contínuo</b> no alvo mais próximo alcançável, coletando essência/XP e descansando para os mortos renascerem. Pausa e qualquer overlay do jogo suspendem controlador, auto-cast e o próprio jogador (o painel QA é a única exceção, para a suíte simular com ele aberto). Inventário/raridade, talentos, estágios e offline <b>não</b> foram implementados — aguardam aprovação para a próxima etapa.</p>
       <p><b>NEXUS IDLE · Etapa 4 — Inventário, equipamentos e raridade.</b> Baseline registrada antes da etapa: <b>127/127 testes automatizados aprovados</b> + 6 manuais não executados. Inimigos derrubam <b>equipamentos no chão</b> com chance e tabela por tipo (Cão 15%, Devoto 18%, Penitente 20%, Sentinela 22%, Sacerdote-Circuito 28% e Bruto 45%, elites com tabela de raridade melhor e chance de um segundo item; invocados do chefe não dropam) e o <b>Guardião sempre deixa 2 itens raros ou melhores</b> (50% de um terceiro) direto na mochila — recompensa proporcional à dificuldade. Slots <b>arma, armadura, amuleto e anel</b>; raridade com cor e quantidade de bônus (<b>comum 1, incomum 2, raro 3, épico 4, lendário 5</b>), bônus principal por slot e nível do item que acompanha inimigo/nível/ciclo com teto. Os bônus equipados entram em <i>recomputeStats()</i> junto de nível, atributos e Santuário (dano, vida, energia, crítico e pontos de atributo reais, com teto total anti-inflação). A <b>mochila tem grade com teto de 40</b>: coletar pelo ímã ao passar perto, <b>equipar/desequipar/trocar, comparar</b> deltas contra o equipado, <b>vender por Essência</b> (valor com teto), vender comuns e ordenar, tudo no painel <b>ITENS</b> (Tab ou I) com feedback de cor/som/texto por raridade e selo de loot novo no HUD. Mochila cheia converte comum/incomum em Essência e <b>preserva raro ou melhor no chão</b>; loot expira em 90s e o chão tem teto. O <b>autopiloto</b> desvia para coletar loot (inclusive o da arena antes do Núcleo), equipa só <b>melhoria óbvia</b> (slot vazio ou poder &gt;8% maior) e, com a mochila cheia e raro no chão, vende o comum/incomum de menor valor — <b>nunca vende equipado nem raro ou melhor</b>. Anti-duplicação: drop uma vez por abate (guarda de <i>killEnemy</i>), item sai da lista antes de qualquer crédito e ids não se repetem entre mochila e equipados; anti-farm reduz a chance em inimigo muito abaixo do nível (mesmo fator do XP). Tudo persiste no <b>save v2</b> com saneamento (slot/raridade/bônus com teto, valor recalculado, save anterior abre com inventário vazio). Esta entrega adiciona <b>10 testes da Etapa 4</b> (geração/raridade, drop por tipo sem duplicar, chefe garantido, coleta/teto da grade, equipar com stats reais, comparar/vender, painel, persistência/saneamento, autopiloto coletando/equipando e economia anti-inflação), totalizando <b>137 automatizados + 6 manuais</b>. Talentos, estágios e offline <b>não</b> foram implementados — aguardam aprovação para a próxima etapa.</p>
-      <p><b>NEXUS IDLE · Etapa 5 — Estágios, waves e chefes.</b> Baseline registrada antes da etapa: <b>137/137 testes automatizados aprovados</b> + 6 manuais não executados. A Cidade dos Devotos progride por <b>cinco estágios sobre as zonas existentes</b> (1-1 O Despertar, 1-2 Rua dos Sinos, 1-3 Forja Morta, 1-4 Praça do Éden, 1-5 Jardim Selado), sem segunda região: cada estágio tem <b>waves</b> com os inimigos/spawns da própria zona (vida/dano/recompensa escalando por estágio e ciclo) e o <b>1-5 termina no Guardião do Éden</b>, que só desperta depois das waves. O <b>desbloqueio é sequencial</b> — estágio bloqueado não é selecionável — e o painel <b>ESTÁGIOS</b> (botão EST no HUD, tecla <b>G</b> ou pausa) mostra fronteira, wave atual, recompensas e bloqueios no PC e no celular, permitindo <b>avançar</b> na fronteira ou <b>farmar um estágio anterior já vencido</b> (selecionar leva Cael à entrada e inicia as waves; no 1-5 com o portão selado, a entrada é a Praça, sem pular o Portão). A <b>recompensa de conclusão é proporcional</b> (◆60/45 XP no 1-1 até ◆280/240 XP + loot raro do Guardião no 1-5, com equipamento garantido nos estágios 1-1…1-4) e concedida <b>uma única vez por execução</b>; repetir rende <b>35% de Essência/XP</b> e chance de item, e o Guardião repetido rende Essência/XP reduzidos sem desfazer o Núcleo já erguido. Progresso (<i>current/best/cleared/mode/completions/wave</i>) persiste no <b>save v2</b> com saneamento (só estágios conhecidos, <i>cleared</i> sempre prefixo sequencial) e save anterior à etapa já com chefe/portão resolvidos é reconciliado sem forçar refazer estágios. O <b>autopiloto expert</b> limpa as waves como objetivo de navegação/combate, avança andando para o próximo estágio (sem usar o atalho da seleção), repete o estágio de farm escolhido, recua/cura com vida baixa e enfrenta o Guardião com sobrevivência prioridade; descanso no santuário reinicia a wave atual curado e morte reinicia o estágio da wave 1. Esta entrega adiciona <b>12 testes da Etapa 5</b> (dados/desbloqueio, waves/recompensa sem duplicar, proporcionalidade/farm, seleção, chefe e repetição, persistência/saneamento/reconciliação, painel/HUD/G, autopiloto avançando, autopiloto farmando, autopiloto nas waves/chefe, integração com inventário/atributos/habilidades e suspensão/bloqueio durante o chefe), totalizando <b>149 automatizados + 6 manuais</b>. Talentos e offline <b>não</b> foram implementados — aguardam aprovação para a próxima etapa.</p>
+      <p><b>NEXUS IDLE · Etapa 5 — Estágios, waves e chefes.</b> Baseline registrada antes da etapa: <b>137/137 testes automatizados aprovados</b> + 6 manuais não executados. A Cidade dos Devotos progride por <b>cinco estágios sobre as zonas existentes</b> (1-1 O Despertar, 1-2 Rua dos Sinos, 1-3 Forja Morta, 1-4 Praça do Éden, 1-5 Jardim Selado), sem segunda região: cada estágio tem <b>waves</b> com os inimigos/spawns da própria zona (vida/dano/recompensa escalando por estágio e ciclo) e o <b>1-5 termina no Guardião do Éden</b>, que só desperta depois das waves. O <b>desbloqueio é sequencial</b> — estágio bloqueado não é selecionável — e o painel <b>ESTÁGIOS</b> (botão EST no HUD, tecla <b>G</b> ou pausa) mostra fronteira, wave atual, recompensas e bloqueios no PC e no celular, permitindo <b>avançar</b> na fronteira ou <b>farmar um estágio anterior já vencido</b> (selecionar leva Cael à entrada e inicia as waves; no 1-5 com o portão selado, a entrada é a Praça, sem pular o Portão). A <b>recompensa de conclusão é proporcional</b> (◆60/45 XP no 1-1 até ◆280/240 XP + loot raro do Guardião no 1-5, com equipamento garantido nos estágios 1-1…1-4) e concedida <b>uma única vez por execução</b>; repetir rende <b>35% de Essência/XP</b> e chance de item, e o Guardião repetido rende Essência/XP reduzidos sem desfazer o Núcleo já erguido. Progresso (<i>current/best/cleared/mode/completions/wave</i>) persiste no <b>save v2</b> com saneamento (só estágios conhecidos, <i>cleared</i> sempre prefixo sequencial) e save anterior à etapa já com chefe/portão resolvidos é reconciliado sem forçar refazer estágios. O <b>autopiloto expert</b> limpa as waves como objetivo de navegação/combate, avança andando para o próximo estágio (sem usar o atalho da seleção), repete o estágio de farm escolhido, recua/cura com vida baixa e enfrenta o Guardião com sobrevivência prioridade; descanso no santuário preserva a wave e o HP dos mortos (recuo estratégico, sem loop) e morte reinicia o estágio da wave 1. Esta entrega adiciona <b>12 testes da Etapa 5</b> (dados/desbloqueio, waves/recompensa sem duplicar, proporcionalidade/farm, seleção, chefe e repetição, persistência/saneamento/reconciliação, painel/HUD/G, autopiloto avançando, autopiloto farmando, autopiloto nas waves/chefe, integração com inventário/atributos/habilidades e suspensão/bloqueio durante o chefe), totalizando <b>149 automatizados + 6 manuais</b>. Talentos e offline <b>não</b> foram implementados — aguardam aprovação para a próxima etapa.</p>
       <p><b>Regras da suíte.</b> Nenhum teste é aprovado sem ser executado; falhas nunca são escondidas e vêm classificadas como <span class="sev CRITICO">CRÍTICO</span> <span class="sev ALTO">ALTO</span> <span class="sev MEDIO">MÉDIO</span> <span class="sev BAIXO">BAIXO</span>, com local, passos, esperado, encontrado, causa provável e correção recomendada. O QA não corrige nada automaticamente — ele aponta o que precisa ser corrigido.</p>
     </details>
     <h3>HISTÓRICO DE EXECUÇÕES</h3>
@@ -979,7 +979,7 @@ const STAGES=[
  {id:'1-5',zone:4,name:'JARDIM SELADO',entry:{x:4250,y:780},level:6,boss:true,
   reward:{essence:280,xp:240,itemTier:2},
   waves:[[ ['devoto',4450,780],['alado',4700,540] ],
-         [ ['espectro',4950,780],['devoto',4600,780] ]]}
+         [ ['sentinela',4940,665],['devoto',4600,780] ]]}
 ];
 const STAGE_IDS=STAGES.map(st=>st.id);
 function stageDef(id){return STAGES.find(st=>st.id===id)||STAGES[0]}
@@ -2672,9 +2672,15 @@ function autoCandidateGoals(){
   return out;
  }
  if(autoNeedRest()){
-  r.shrines.forEach(s=>out.push(shrineGoal(s,-5000,
-   'Vida baixa: voltando ao santuário')));
-  return out;
+  // alvo finalizável colado: termina a wave antes de recuar
+  const finishable=G.enemies.find(e=>!e.dead&&e.stageId&&
+   Math.hypot(e.x+e.w/2-pcx,e.y+e.h/2-(P.y+P.h/2))<300&&
+   e.hp<=WEAPONS[P.weapon].dmg*P.dmgMul*1.25);
+  if(!finishable){
+   r.shrines.forEach(s=>out.push(shrineGoal(s,-5000,
+    'Vida baixa: voltando ao santuário')));
+   return out;
+  }
  }
  // Etapa 5: mortos da wave atual e entrada do estágio selecionado
  // viram objetivos de navegação (sem teleporte: ele anda até lá)
@@ -2721,10 +2727,10 @@ function autoCandidateGoals(){
  collect.push(...lootGoals(-150));
  collect.push(...stageEnemyGoals());
  if(r.gate.open&&G.bossState==='dormant'){
-  const west=collect.filter(g=>g.x<4120);
-  if(west.length)return west; // limpa a cidade antes do chefe
   const stageEast=collect.filter(g=>g.kind==='enemy');
   if(stageEast.length)return collect; // waves do 1-5 antes do Guardião
+  const west=collect.filter(g=>g.x<4120);
+  if(west.length)return west; // limpa a cidade antes do chefe
   const cheap=Math.min(upCost('hp'),upCost('dmg'),upCost('en'));
   if(!AUTO.restedPreBoss&&(P.hp<P.maxHp*.92||P.flasks<P.maxFlasks||G.essence>=cheap)){
    out.push(shrineGoal(r.shrines[1],-4000,
@@ -3639,7 +3645,9 @@ function updateAutoCombat(dt){
     String(candidate.id)===AUTO.goal.refId);
   // fugindo para o santuário com vida baixa: só luta se estiver colado
   // e finalizável; senão recua/cura em vez de trocar dano desnecessário
-  if(autoNeedRest()&&!candidate.isBoss&&dist>105)engage=false;
+  if(autoNeedRest()&&!candidate.isBoss&&dist>105&&
+     !(candidate.stageId&&dist<300&&
+       candidate.hp<=WEAPONS[P.weapon].dmg*P.dmgMul*1.25))engage=false;
   if(P.hp<P.maxHp*.4&&P.flasks===0&&!candidate.isBoss&&dist>150&&
      candidate.hp>WEAPONS[P.weapon].dmg*P.dmgMul*2)engage=false;
   // melee no chão não alcança Cael no alto: segue o objetivo (alavanca,
@@ -6516,13 +6524,23 @@ function restAtShrine(s){
  const stageRunBefore=G.stageRun;
  const stageWaveBefore=stageRunBefore?stageRunBefore.wave:0;
  const stageIdBefore=stageRunBefore?stageRunBefore.id:null;
+ const stageEnemiesBefore=stageRunBefore?G.enemies.filter(e=>
+  e.stageId===stageRunBefore.id&&e.stageWave===stageRunBefore.wave&&!e.dead):[];
  P.hp=P.maxHp;P.en=P.maxEn;P.flasks=P.maxFlasks;
  resetAutoRuntime(); // descanso renasce inimigos; alvo/objetivo antigos caem
  G.stageRun=null;G.stageRestartT=0;
  G.stageRestartWave=(stageIdBefore===IDLE.stage.current)?stageWaveBefore:0;
  resetEnemies();
- // waves do 1-5 já limpas: descansar antes do chefe não perde o chefe
- if(stageRunBefore&&stageRunBefore.bossPending)G.stageRun=stageRunBefore;
+ if(stageRunBefore){
+  // Etapa 5: descansar é recuo estratégico, não reset da wave —
+  // mortos vivos da wave (e o HP deles) são preservados; só os
+  // ambientes renascem. Sem isso, recuar curar e voltar loopava
+  // para sempre contra a mesma wave cheia. Morte, sim, reinicia.
+  const zone=G.region.zones[stageDef(stageRunBefore.id).zone];
+  G.enemies=G.enemies.filter(e=>e.homeX<zone.x0||e.homeX>=zone.x1);
+  stageEnemiesBefore.forEach(e=>G.enemies.push(e));
+  G.stageRun=stageRunBefore;G.stageRestartWave=0;
+ }
  AudioSys.bell();
  burst(P.x+P.w/2,P.y+20,30,'#3fe3c8',160,.9,4,-120);
  const saved=saveGame();
@@ -9998,6 +10016,13 @@ T('idle-stage-auto-chefe','combate','NEXUS IDLE Etapa 5: autopiloto limpa waves 
   ' objetivo='+(N.AUTO.goal&&N.AUTO.goal.id)+' hp='+num(P.hp)+
   ' Cael=('+num(P.x)+','+num(P.y)+') estado='+N.AUTO.state+
   ' alvo='+(N.AUTO.target&&N.AUTO.target.id)+
+  ' objetivoX='+(N.AUTO.goal&&num(N.AUTO.goal.x))+
+  ' pathI='+N.AUTO.pathI+' path='+JSON.stringify(N.AUTO.path&&
+   N.AUTO.path.map(function(w){return [Math.round(w.x),w.y,w.final]}))+
+  ' replan='+num(N.AUTO.replanT,2)+' mortes='+G.deaths+
+  ' elixires='+P.flasks+' essência='+G.essence+
+  ' rested='+N.AUTO.restedPreBoss+' gate='+G.region.gate.open+'/'+
+  num(G.region.gate.anim,2)+
   ' blacklist='+JSON.stringify(N.AUTO.blacklist)+
   ' goalBlacklist='+JSON.stringify(N.AUTO.goalBlacklist)+
   ' mortos='+G.enemies.filter(function(e){return e.stageId==='1-5'})
