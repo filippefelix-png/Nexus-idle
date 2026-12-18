@@ -263,6 +263,18 @@ body.touch #prompt{bottom:306px}
 #talentStats{font-size:14.5px;text-align:center;color:#c7cdd2;font-weight:600}
 @media(max-width:860px){#talentTree{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:reduce){#btnTalents.has-points{animation:none}}
+/* NEXUS IDLE Etapa 7: recompensa offline limitada */
+#offline .panel{width:min(560px,94vw)}
+.offlineSub{text-align:center;font-size:15px}
+.offlineTime{border:1px solid rgba(63,227,200,.45);background:rgba(63,227,200,.07);padding:10px 14px;margin:10px 0;font-weight:700;color:#d7dde1;text-align:center}
+.offlineTime b{color:var(--teal);font-family:Cinzel,serif;letter-spacing:.08em}
+.offlineGrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:12px 0}
+.offlineCard{border:1px solid rgba(201,164,92,.4);background:linear-gradient(180deg,rgba(16,21,32,.92),rgba(7,10,16,.94));padding:14px 10px;text-align:center}
+.offlineCard small{display:block;color:var(--dim);font-weight:700;letter-spacing:.14em;font-size:12px}
+.offlineCard b{font-family:Cinzel,serif;font-size:clamp(24px,6vw,34px);color:var(--gold2);letter-spacing:.04em}
+.offlineCard.ess b{color:var(--teal)}
+#offlineNote{font-size:14.5px;text-align:center;color:#c7cdd2;font-weight:600}
+@media(max-width:430px){.offlineGrid{grid-template-columns:1fr 1fr;gap:8px}}
 /* ---------- Overlays ---------- */
 /* Polimento: nenhum painel ultrapassa a tela — cabeçalho e rodapé
    (FECHAR) fixos, conteúdo com rolagem interna independente e sem
@@ -558,6 +570,7 @@ body.touch #touch.playing{display:flex}
     <p>Derrotar os mortos também rende <b>loot</b>: equipamentos caem no chão com a cor da raridade — <b style="color:#b9c1c8">comum</b>, <b style="color:#7ee08a">incomum</b>, <b style="color:#5aa7ff">raro</b>, <b style="color:#b48ce0">épico</b> e <b style="color:#ffb84d">lendário</b> (mais bônus quanto maior a raridade). Passe por cima para coletar para a mochila (40 espaços) e abra <b>ITENS</b> (Tab ou I) para <b>equipar arma, armadura, amuleto e anel</b>, comparar com o equipado e <b>vender por Essência</b> o que sobrar. Os bônus equipados somam de verdade com nível, atributos e Santuário. Brutos e Sacerdotes-Circuito têm chance maior e loot melhor; o <b>Guardião sempre deixa itens raros ou melhores</b>. Com o <b>autopiloto</b> ligado, Cael desvia para coletar o loot, equipa sozinho o que for melhoria óbvia e — só se a mochila encher — vende comuns/incomuns para abrir espaço; ele <b>nunca vende item equipado nem raro ou melhor</b>.</p>
     <p>A Cidade dos Devotos agora progride por <b>estágios</b> sobre as cinco zonas: <b>1-1 O Despertar, 1-2 Rua dos Sinos, 1-3 Forja Morta, 1-4 Praça do Éden e 1-5 Jardim Selado</b>. Cada estágio tem <b>waves</b> de mortos (o 1-5 termina no <b>Guardião do Éden</b>); vencer desbloqueia o próximo em sequência e rende <b>Essência, XP e equipamento</b> proporcionais à dificuldade — a primeira conclusão rende mais, repetir rende uma recompensa menor de farm, sem duplicar. Abra <b>EST</b> (tecla <b>G</b>) para ver o progresso, <b>avançar</b> no estágio da fronteira ou <b>farmar</b> um estágio anterior já vencido: selecionar leva Cael à entrada daquele estágio e inicia as waves. Com o <b>autopiloto</b> ligado, Cael limpa as waves, avança para o próximo estágio, repete o estágio escolhido para farmar, recua/cura com vida baixa e enfrenta o Guardião priorizando sobreviver. O progresso dos estágios fica salvo com o restante da jornada.</p>
     <p>Cada nível a partir do <b>2</b> concede também <b>1 ponto de talento</b> (retroativo: quem já tem nível recebe os pontos de uma vez). Abra <b>TALENTOS</b> (tecla <b>B</b> ou botão <b>TAL</b>) e invista nos ramos <b>Lâmina</b> (dano e crítico), <b>Égide</b> (vida e defesa) e <b>Nexus</b> (energia, XP e Essência): cada nó tem <b>ranks</b> e <b>pré-requisito</b> no nó anterior, e o talento final de cada ramo pede <b>10 pontos investidos no ramo</b>. Os efeitos somam de verdade com nível, atributos, equipamentos e Santuário. <b>Redistribuir</b> devolve todos os pontos por um custo em Essência que cresce com os pontos gastos. Com o <b>autopiloto</b> ligado, Cael distribui os pontos sozinho equilibrando dano, sobrevivência e energia.</p>
+    <p>Fechar o jogo não para a caça: ao voltar depois de <b>5 minutos ou mais</b>, Cael rende <b>Essência e XP offline</b> proporcionais ao estágio atual e ao poder dele, com <b>50% de eficiência</b> e teto de <b>8 horas</b> acumuladas — passou disso, não rende mais. A tela <b>“Enquanto você estava fora…”</b> mostra o tempo e os valores; colete uma única vez (fechar a tela também coleta) e, com o autopiloto ligado, os pontos de atributo e de talento ganhos são distribuídos sozinhos.</p>
     <p>No celular, os botões na tela continuam valendo — segure <b>DESCER</b> e toque em <b>PULAR</b> para atravessar plataformas para baixo. Descanse nos Santuários para salvar o progresso neste navegador, curar e fortalecer Cael com Essência. Ao voltar, use <b>CONTINUAR</b> na tela inicial.</p>
     <button class="btn" data-close="howto">VOLTAR</button>
   </div></section>
@@ -670,6 +683,20 @@ body.touch #touch.playing{display:flex}
     <button class="btn teal" data-close="talents">FECHAR</button>
   </div></section>
 
+  <!-- OFFLINE LIMITADO (NEXUS IDLE · Etapa 7) -->
+  <section class="overlay" id="offline" aria-label="Recompensa offline"><div class="panel">
+    <h2>ENQUANTO VOCÊ ESTAVA FORA…</h2>
+    <p class="offlineSub">Cael continuou caçando na Cidade dos Devotos com <b>50% de eficiência</b>, por até <b>8 horas</b> de ausência.</p>
+    <div class="offlineTime" id="offlineTime">Ausência de <b>—</b></div>
+    <div class="offlineGrid">
+      <div class="offlineCard ess"><small>ESSÊNCIA</small><b id="offlineEssence">◆ 0</b></div>
+      <div class="offlineCard"><small>EXPERIÊNCIA</small><b id="offlineXp">0 XP</b></div>
+    </div>
+    <p id="offlineNote" aria-live="polite"></p>
+    <button class="btn teal" id="btnOfflineCollect">COLETAR RECOMPENSAS</button>
+    <button class="btn" data-close="offline">FECHAR</button>
+  </div></section>
+
   <!-- MAP -->
   <section class="overlay" id="mapov"><div class="panel">
     <h2>CIDADE DOS DEVOTOS</h2>
@@ -737,6 +764,7 @@ body.touch #touch.playing{display:flex}
       <p><b>NEXUS IDLE · Etapa 5 — Estágios, waves e chefes.</b> Baseline registrada antes da etapa: <b>137/137 testes automatizados aprovados</b> + 6 manuais não executados. A Cidade dos Devotos progride por <b>cinco estágios sobre as zonas existentes</b> (1-1 O Despertar, 1-2 Rua dos Sinos, 1-3 Forja Morta, 1-4 Praça do Éden, 1-5 Jardim Selado), sem segunda região: cada estágio tem <b>waves</b> com os inimigos/spawns da própria zona (vida/dano/recompensa escalando por estágio e ciclo) e o <b>1-5 termina no Guardião do Éden</b>, que só desperta depois das waves. O <b>desbloqueio é sequencial</b> — estágio bloqueado não é selecionável — e o painel <b>ESTÁGIOS</b> (botão EST no HUD, tecla <b>G</b> ou pausa) mostra fronteira, wave atual, recompensas e bloqueios no PC e no celular, permitindo <b>avançar</b> na fronteira ou <b>farmar um estágio anterior já vencido</b> (selecionar leva Cael à entrada e inicia as waves; no 1-5 com o portão selado, a entrada é a Praça, sem pular o Portão). A <b>recompensa de conclusão é proporcional</b> (◆60/45 XP no 1-1 até ◆280/240 XP + loot raro do Guardião no 1-5, com equipamento garantido nos estágios 1-1…1-4) e concedida <b>uma única vez por execução</b>; repetir rende <b>35% de Essência/XP</b> e chance de item, e o Guardião repetido rende Essência/XP reduzidos sem desfazer o Núcleo já erguido. Progresso (<i>current/best/cleared/mode/completions/wave</i>) persiste no <b>save v2</b> com saneamento (só estágios conhecidos, <i>cleared</i> sempre prefixo sequencial) e save anterior à etapa já com chefe/portão resolvidos é reconciliado sem forçar refazer estágios. O <b>autopiloto expert</b> limpa as waves como objetivo de navegação/combate, avança andando para o próximo estágio (sem usar o atalho da seleção), repete o estágio de farm escolhido, recua/cura com vida baixa e enfrenta o Guardião com sobrevivência prioridade; descanso no santuário preserva a wave e o HP dos mortos (recuo estratégico, sem loop) e morte reinicia o estágio da wave 1. Esta entrega adiciona <b>12 testes da Etapa 5</b> (dados/desbloqueio, waves/recompensa sem duplicar, proporcionalidade/farm, seleção, chefe e repetição, persistência/saneamento/reconciliação, painel/HUD/G, autopiloto avançando, autopiloto farmando, autopiloto nas waves/chefe, integração com inventário/atributos/habilidades e suspensão/bloqueio durante o chefe), totalizando <b>149 automatizados + 6 manuais</b>. Talentos e offline <b>não</b> foram implementados — aguardam aprovação para a próxima etapa.</p>
       <p><b>NEXUS IDLE · Etapa de polimento e correção de bugs.</b> Baseline registrada antes da etapa: <b>149/149 testes automatizados aprovados</b> + 6 manuais não executados. Sobre o projeto existente, sem reconstruir nem duplicar sistemas: <b>painéis/modais contidos na tela</b> em desktop, tablet e celular, com cabeçalho e FECHAR fixos e rolagem interna independente (sem arrastar o cenário e sem remover informações); <b>pausa central de janelas modais</b> (<i>ModalPause</i>) — abrir qualquer painel congela autopiloto, ataques, movimentação, alvos, waves, chefe, loot e recompensas, fechar restaura exatamente o estado anterior (AUTO ligado retoma, desligado permanece, transição entre painéis sem pausa duplicada, estágio/wave nunca reiniciados); <b>controles touch só com toque real</b> como ponteiro primário (desktop sem touchscreen esconde, celular/tablet exibe, teclado/mouse intactos); <b>HUD com números reais</b> de vida, energia, XP e nível atualizando na hora e objetivo mais legível, sem segunda HUD; <b>contador de itens auditado e corrigido</b> — o selo ITENS ·N conta itens novos ainda na mochila (o bug era o autopiloto equipar na hora e o selo continuar contando, gerando ITENS ·1 com MOCHILA 0/40; equipados e loot no chão ficam fora da conta, sem inventar/apagar itens nem mudar drops); <b>flash de dano/morte recortado na linha dos pés</b>, sem vazar abaixo do chão/plataforma e preservando efeitos e animações; <b>inicialização sem tela branca</b>, com tela na identidade NEXUS, progresso real dos recursos e menu liberado só com tudo pronto (falhas avisadas, sem atraso artificial). Balanceamento, XP, atributos, drops, raridades, estágios, save, região, narrativa e arte preservados. Esta entrega adiciona <b>10 testes de polimento</b> (estrutura/contenção dos painéis, pausa central e transições, onda congelada na consulta, detecção touch, HUD numérica imediata, objetivo legível, coerência do contador, flash no limite do chão por pixels, carregamento e save após as correções), totalizando <b>159 automatizados + 6 manuais</b>. Talentos e offline <b>não</b> foram implementados — aguardam aprovação para a próxima etapa.</p>
       <p><b>NEXUS IDLE · Etapa 6 — Árvore de talentos.</b> Baseline registrada antes da etapa: <b>159/159 testes automatizados aprovados</b> + 6 manuais não executados. Cada nível desde o <b>2 concede 1 ponto de talento</b>, derivado do nível (ganhos = nível−1, livres = ganhos − gastos), então quem já progrediu recebe os pontos <b>retroativos</b> sem campo novo no save. Três ramos Dark Fantasy com cinco nós em cadeia e ranks 5/5/3/3/1 (17 pontos por ramo, 51 na árvore): <b>Lâmina</b> (dano, crítico, multiplicador de crítico, dano de habilidades Nexus e o Carrasco do Éden), <b>Égide</b> (vida máxima, redução de dano recebido com teto de 40%, cura do elixir, vida percentual e o Santo Inquebrável) e <b>Nexus</b> (energia máxima, regeneração, Essência e XP de abates/estágios e o Coração do Nexus). Cada nó pede <b>1 rank no nó anterior</b> e o talento final pede <b>10 pontos investidos no ramo</b>. Os efeitos entram em <i>recomputeStats()</i> como fonte única (vida/energia/dano/crítico/regen) e defesa/cura/habilidade/XP/Essência leem os mesmos bônus de <i>P.stats.talents</i>, somando com nível, atributos, equipamentos e Santuário sem multiplicador solto e sem alterar o balanceamento base (nível 1 sem talentos é idêntico ao de antes). Painel <b>TALENTOS</b> (botão TAL com selo de pontos livres, tecla <b>B</b> ou pausa) contido na tela com cabeçalho/FECHAR fixos e rolagem interna, na <b>pausa modal central</b> do polimento; <b>redistribuir</b> devolve todos os pontos por Essência (50 + 25 por ponto gasto). O <b>autopiloto distribui os pontos livres</b> equilibrando dano, sobrevivência e energia/progressão, respeitando pré-requisitos e capstones, sem travar. Tudo persiste no <b>save v2</b> (<i>idle.talents</i>) com saneamento: só talentos conhecidos, rank com teto, cadeia e capstone validados e total gasto nunca acima dos pontos do nível — save antigo abre com os retroativos livres e save editado é aparado. Esta entrega adiciona <b>10 testes da Etapa 6</b> (pontos/retroativo, pré-requisito/rank/capstone, efeitos reais da Lâmina, efeitos reais de Égide/Nexus, reset com custo, persistência/saneamento, autopiloto equilibrado sem travar, painel/pausa/tecla B, integração na fórmula única e selo TAL/novo jogo), totalizando <b>169 automatizados + 6 manuais</b>. Offline e nova região <b>não</b> foram implementados — aguardam aprovação para a próxima etapa.</p>
+      <p><b>NEXUS IDLE · Etapa 7 — Offline limitado.</b> Baseline registrada antes da etapa: <b>169/169 testes automatizados aprovados</b> + 6 manuais não executados. O save v2 já guardava <i>idle.lastActiveAt</i>; agora ele é atualizado a cada salvamento (periódico, ganho de XP, esconder a aba/app e fechar a página) e, ao <b>continuar</b> ou <b>voltar ao app/aba</b>, a ausência rende <b>Essência e XP proporcionais ao estágio atual e ao poder de Cael</b> (base: uma execução de farm do estágio — abates das waves com multiplicador do estágio e anti-farm do XP + recompensa de farm, Guardião a 55% no 1-5 — estimada em 15min de caça ativa, com bônus de dano e talentos de XP/Essência), a <b>50% de eficiência</b>, com <b>teto de 8h</b> acumuladas e <b>mínimo de 5min</b> para exibir. A tela modal <b>“Enquanto você estava fora…”</b> mostra tempo, estágio e valores, é contida com FECHAR fixo e congela o mundo pela <b>pausa central</b>; <b>COLETAR e FECHAR creditam uma única vez</b> (o pendente é limpo antes do crédito e coletar salva com carimbo novo, sem duplicar nem perder). <b>Anti-relógio:</b> carimbo futuro, negativo ou lixo rende zero e o saneamento apara o futuro para agora. XP offline passa por <i>gainXp()</i> (nível e pontos reais) e, com o <b>AUTO ligado, o autopiloto distribui os pontos de atributo e de talento ganhos</b>; desligado, ficam livres para o jogador. Balanceamento, drops, estágios, arte e identidade preservados; sem VIP nem nova região. Esta entrega adiciona <b>10 testes da Etapa 7</b> (mínimo de ausência, taxa de 50% exata, teto de 8h, anti-relógio/saneamento, estágio/poder, coleta única por COLETAR/FECHAR, persistência/carimbo sem duplicar ao reabrir, painel contido com pausa central, autopiloto distribuindo pontos e novo jogo sem resíduo), totalizando <b>179 automatizados + 6 manuais</b>. Nova região <b>não</b> foi implementada — aguarda aprovação para a próxima etapa.</p>
       <p><b>Regras da suíte.</b> Nenhum teste é aprovado sem ser executado; falhas nunca são escondidas e vêm classificadas como <span class="sev CRITICO">CRÍTICO</span> <span class="sev ALTO">ALTO</span> <span class="sev MEDIO">MÉDIO</span> <span class="sev BAIXO">BAIXO</span>, com local, passos, esperado, encontrado, causa provável e correção recomendada. O QA não corrige nada automaticamente — ele aponta o que precisa ser corrigido.</p>
     </details>
     <h3>HISTÓRICO DE EXECUÇÕES</h3>
@@ -1000,9 +1028,11 @@ function resetWorld(keepProgress){
   Object.assign(P,{maxFlasks:4,weapon:'sword',owned:{sword:true},
    abilities:{},up:{hp:0,dmg:0,en:0}});
   G.respawn={x:300,y:780};
-  resetIdle(); // novo jogo zera nível/XP/atributos, AUTO, habilidades, inventário, estágios e talentos (Etapas 0–6)
+  resetIdle(); // novo jogo zera nível/XP/atributos, AUTO, habilidades, inventário, estágios e talentos (Etapas 0–7)
  }
  resetAutoRuntime(); // sem alvo/estado velho entre mundos
+ clearOfflinePending(); // Etapa 7: coleta pendente não vaza entre mundos
+ if($('offline').classList.contains('open'))closeOverlay('offline');
  if(!keepProgress){AUTO.loreRead={};AUTO.restedPreBoss=false;
   AUTO.goalBlacklist={};AUTO.unreachable={}}
  recomputeStats(); // Etapa 1: vida/dano/energia/crítico sempre da fórmula única
@@ -1021,7 +1051,7 @@ P.deathT=0;P.interactT=0;P.blockHitT=0;P.turnT=0;P.crouch=0;
  G.cam.x=clamp(P.x-VW/2,0,Math.max(0,G.region.w-VW));G.cam.y=VH>=G.region.h?(G.region.h-VH)/2:clamp(P.y-VH/2,40,G.region.h-VH);
 }
 
-/* ---------------- NEXUS IDLE · Etapas 0–6 — fundação, nível, auto-combate --
+/* ---------------- NEXUS IDLE · Etapas 0–7 — fundação, nível, auto-combate --
    Etapa 0: esquema de dados dos sistemas Idle (nível/XP, atributos,
    talentos, inventário/equipamentos, estágio, auto-combate/habilidades
    e último acesso), gravado/carregado no save v2 com padrão seguro e
@@ -1044,7 +1074,10 @@ P.deathT=0;P.interactT=0;P.blockHitT=0;P.turnT=0;P.crouch=0;
    nível 2 (retroativo), três ramos (Lâmina/Égide/Nexus) com ranks e
    pré-requisitos, efeitos reais via recomputeStats(), reset com
    custo em Essência e autopiloto distribuindo com critério.
-   Offline segue inativo, aguardando aprovação. */
+   Etapa 7 (ativa): offline limitado — ausência rende Essência/XP
+   proporcionais ao estágio atual e ao poder de Cael, a 50% de
+   eficiência, teto de 8h, mínimo de 5min, coleta única na tela
+   "Enquanto você estava fora…" (seção própria antes do save). */
 const SKILL_IDS=['sword','heavy','bow']; // uma habilidade Nexus por arma
 function defaultSkillConfig(){
  return {sword:{enabled:true,minEnergyPct:0},
@@ -1966,7 +1999,7 @@ function openStages(){stageMsg='';refreshStages();openOverlay('stages')}
 
 function sanitizeIdle(raw,savedAt){
  const d=defaultIdle();
- if(!idlePlainObj(raw)){d.lastActiveAt=+savedAt>0?+savedAt:0;return d}
+ if(!idlePlainObj(raw)){d.lastActiveAt=+savedAt>0?Math.min(+savedAt,Date.now()):0;return d}
  d.level=idleInt(raw.level,1,999,1);
  d.xp=idleInt(raw.xp,0,1e12,0);
  d.points=idleInt(raw.points,0,99999,0);
@@ -2051,7 +2084,10 @@ function sanitizeIdle(raw,savedAt){
   }
   d.auto.swapForSkills=raw.auto.swapForSkills===true;
  }
- d.lastActiveAt=+raw.lastActiveAt>0?+raw.lastActiveAt:(+savedAt>0?+savedAt:0);
+ // Etapa 7 (anti-relógio): carimbo no futuro é saneado para agora —
+ // tempo negativo/futuro nunca rende recompensa offline.
+ d.lastActiveAt=+raw.lastActiveAt>0?Math.min(+raw.lastActiveAt,Date.now()):
+  (+savedAt>0?Math.min(+savedAt,Date.now()):0);
  return d;
 }
 
@@ -2201,6 +2237,106 @@ function refreshAttrs(){
 }
 function openAttrs(){refreshAttrs();openOverlay('attrs')}
 
+/* ---------------- NEXUS IDLE · Etapa 7 — offline limitado --------------
+   Fechar o jogo (ou trocar de app/aba) não para a caça: o save v2
+   guarda IDLE.lastActiveAt a cada salvamento (periódico, ao ganhar
+   XP, ao esconder a aba e ao fechar) e, ao continuar/voltar, o tempo
+   fora rende Essência e XP proporcionais ao estágio atual e ao poder
+   de Cael, com 50% de eficiência e teto de 8h acumuladas. Ausência
+   menor que 5min não exibe nada. Base da taxa: uma execução de farm
+   do estágio atual (abates das waves com o multiplicador do estágio
+   e o anti-farm do XP + recompensa de farm; no 1-5 o Guardião entra
+   a 55%, como na repetição) estimada em 15min de caça ativa — o
+   offline rende metade disso por tempo creditado, com o bônus de
+   poder (dano) e os talentos de XP/Essência somando como no jogo
+   aberto. Anti-relógio: carimbo futuro/negativo/lixo rende zero
+   (sanitizeIdle também apara o futuro para agora). Coleta única: o
+   pendente é limpo antes de creditar e coletar salva na hora com
+   carimbo novo, então o mesmo período nunca rende duas vezes —
+   fechar a tela (FECHAR/Esc) também coleta, sem perda. A tela é um
+   modal comum: pausa central congela o mundo e o painel é contido
+   com FECHAR fixo. Com o AUTO ligado, os pontos ganhos são
+   distribuídos pelo autopiloto (autoSpendPoints: atributos+talentos). */
+const OFFLINE={rate:.5,capMs:8*3600*1000,minMs:5*60*1000,runMinutes:15};
+let offlinePending=null;
+function offlinePowerMul(){return clamp(.75+.25*(P.dmgMul||1),1,2)}
+function offlineStageBasis(stageId){
+ const def=stageDef(stageId||IDLE.stage.current);
+ const mul=1+stageIndex(def.id)*.15; // mesmo multiplicador das waves
+ const cycleMul=1+(G.cycle-1)*.3;   // mesmo ciclo do XP de abate
+ let essence=0,xp=0;
+ def.waves.forEach(w=>w.forEach(sp=>{
+  const t=ENEMY_TYPES[sp[0]];if(!t)return;
+  essence+=t.ess*mul;
+  xp+=t.xp*mul*cycleMul*farmFactor({type:sp[0]});}));
+ if(def.boss){ // Guardião repetido rende 55% (Etapa 5), sem loot offline
+  essence+=400*.55;
+  xp+=BOSS_XP*.55*cycleMul*farmFactor({isBoss:true});}
+ const farm=stageRewardFor(def,false); // recompensa de farm (35%)
+ essence+=farm.essence;xp+=farm.xp;
+ return {stageId:def.id,essence,xp};
+}
+function computeOfflineReward(lastActiveAt,now){
+ const last=+lastActiveAt,cur=now==null?Date.now():+now;
+ if(!isFinite(last)||!isFinite(cur)||last<=0||cur<=0)return null;
+ const elapsedMs=cur-last;
+ if(elapsedMs<OFFLINE.minMs)return null; // curto, negativo ou futuro: zero
+ const creditedMs=Math.min(elapsedMs,OFFLINE.capMs);
+ const basis=offlineStageBasis(IDLE.stage.current);
+ const tal=activeTalentBonuses();
+ const runs=(creditedMs/60000)/OFFLINE.runMinutes;
+ const scale=runs*OFFLINE.rate*offlinePowerMul();
+ const essence=Math.floor(basis.essence*scale*(1+tal.essencePct/100));
+ const xp=Math.floor(basis.xp*scale*(1+tal.xpPct/100));
+ if(essence<=0&&xp<=0)return null;
+ return {stageId:basis.stageId,elapsedMs,creditedMs,
+  capped:elapsedMs>OFFLINE.capMs,essence,xp,
+  rate:OFFLINE.rate,capMs:OFFLINE.capMs,lastActiveAt:last,computedAt:cur};
+}
+function fmtOfflineDuration(ms){
+ const m=Math.max(0,Math.floor(ms/60000)),h=Math.floor(m/60);
+ return h>0?h+'h '+String(m%60).padStart(2,'0')+'min':m+'min';}
+function refreshOfflinePanel(){
+ const r=offlinePending;if(!r)return;
+ const def=stageDef(r.stageId);
+ $('offlineTime').innerHTML='Ausência de <b>'+
+  fmtOfflineDuration(r.elapsedMs)+'</b> · caçando no estágio <b>'+
+  def.id+' '+def.name+'</b>';
+ $('offlineEssence').textContent='◆ '+r.essence;
+ $('offlineXp').textContent=r.xp+' XP';
+ $('offlineNote').textContent=(r.capped?
+  'Teto de 8h atingido: o tempo além disso não rendeu nada. ':'')+
+  'Taxa de 50% da caça ativa do estágio atual, com o poder e os '+
+  'talentos de Cael. Coletar (ou fechar) credita uma única vez.'+
+  (IDLE.auto.combat?' O autopiloto distribui os pontos ganhos.':'');
+}
+function openOfflinePanel(){refreshOfflinePanel();openOverlay('offline')}
+function maybeShowOffline(lastActiveAt,now){
+ if(offlinePending){openOfflinePanel();return offlinePending}
+ const r=computeOfflineReward(lastActiveAt,now);
+ if(!r)return null;
+ offlinePending=r;openOfflinePanel();return r;
+}
+function collectOffline(){
+ const r=offlinePending;
+ if(!r){closeOverlay('offline');return null}
+ offlinePending=null; // coleta única: limpa antes de qualquer crédito
+ G.essence+=r.essence;
+ const lvl0=IDLE.level;
+ if(r.xp>0)gainXp(r.xp); // nível/pontos reais; salva com a essência junto
+ if(IDLE.auto.combat)autoSpendPoints(); // atributo + talento dos níveis ganhos
+ updateHUD();
+ saveGame(); // carimbo novo: o mesmo período nunca rende de novo
+ closeOverlay('offline');
+ AudioSys.pickup();
+ toast('RECOMPENSA OFFLINE COLETADA','◆ +'+r.essence+' Essência · +'+
+  r.xp+' XP'+(IDLE.level>lvl0?' · Nível '+IDLE.level+' alcançado!':'')+
+  ' Bom retorno, Cael.',5200);
+ return r;
+}
+function clearOfflinePending(){offlinePending=null}
+function getOfflinePending(){return offlinePending}
+
 /* ---------------- Salvamento persistente (versionado) ----------------
    Grava no navegador (localStorage) com número de versão. Ao
    continuar, Cael desperta no último santuário onde descansou,
@@ -2220,7 +2356,7 @@ let activeSaveKey=SAVE_KEY;
 function saveGame(){
  if(!G.started)return false;
  const r=G.region,now=Date.now();
- IDLE.lastActiveAt=now; // base da futura progressão offline (Etapa 7)
+ IDLE.lastActiveAt=now; // Etapa 7: carimbo do offline (salvar/fechar/esconder)
  const data={version:SAVE_VERSION,savedAt:now,
   cycle:G.cycle,playTime:Math.round(G.playTime),essence:G.essence,
   fragCount:G.fragCount,kills:G.kills,deaths:G.deaths,
@@ -7192,7 +7328,8 @@ addEventListener('keydown',e=>{
  if(e.code==='Escape'&&G.overlay==='confirm'){cancelRestart();return}
  if((e.code==='KeyP'||e.code==='Escape')&&G.mode==='play'){
   const ov=gameOverlay();
-  if(ov)closeOverlay(ov.id);
+  if(ov&&ov.id==='offline')collectOffline(); // Etapa 7: fechar coleta, uma vez
+  else if(ov)closeOverlay(ov.id);
   else{$('pauseStats').textContent='Nível '+IDLE.level+' · Essência '+G.essence+' · Fragmentos '+G.fragCount+'/6 · Mortes '+G.deaths+' · Ciclo '+G.cycle;openOverlay('pause')}
   return}
  const k=KEYMAP[e.code];if(!k)return;
@@ -7217,6 +7354,12 @@ addEventListener('blur',clearInput);
 document.addEventListener('visibilitychange',()=>{
  if(document.hidden){clearInput();
   if(G.started&&(G.mode==='play'||G.mode==='dead'||G.mode==='victory'))saveGame();}
+ else if(G.started&&G.mode==='play'&&!gameOverlay()){
+  // Etapa 7: voltou ao app/aba — ausência >= 5min rende a tela de
+  // coleta; ausência curta só renova o carimbo (tempo jogando nunca
+  // vira offline depois).
+  if(!maybeShowOffline(IDLE.lastActiveAt))saveGame();
+ }
 });
 addEventListener('beforeunload',()=>{
  if(G.started&&(G.mode==='play'||G.mode==='dead'||G.mode==='victory'))saveGame();
@@ -7345,11 +7488,15 @@ function startGame(newCycle){
 function continueGame(){
  const d=readSave();if(!d){refreshTitleSave();return}
  AudioSys.start();AudioSys.bell();
+ // Etapa 7: carimbo capturado antes de applySave (a normalização
+ // pode salvar e atualizar lastActiveAt; a ausência é a do save lido)
+ const lastAt=d.idle?d.idle.lastActiveAt:0;
  applySave(d);
  enterGame();
  zoneBanner('CIDADE DOS DEVOTOS','REGIÃO I — O RETORNO');
  toast('PROGRESSO CARREGADO','Cael desperta no último santuário onde descansou, com tudo o que conquistou.'+
   (IDLE.auto.combat?' Autopiloto ligado: Cael joga sozinho (AUTO ou T para desligar).':''),4800);
+ maybeShowOffline(lastAt); // Etapa 7: ausência >= 5min rende a tela de coleta
 }
 // confirmação ao recomeçar (não apaga o save por acidente)
 let pendingConfirm=null;
@@ -7448,6 +7595,9 @@ $('btnSound').onclick=()=>{AudioSys.start();AudioSys.muted=!AudioSys.muted;
  if(AudioSys.master)AudioSys.master.gain.value=AudioSys.muted?0:.55;
  $('btnSound').textContent=AudioSys.muted?'MUDO':'SOM';};
 document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>closeOverlay(b.dataset.close));
+// Etapa 7: COLETAR e FECHAR creditam a mesma recompensa, uma única vez
+$('btnOfflineCollect').onclick=()=>collectOffline();
+document.querySelector('[data-close="offline"]').onclick=()=>collectOffline();
 $('btnRest').onclick=()=>restAtShrine(shrineCurrent);
 $('upHp').onclick=()=>buyUpgrade('hp');
 $('upDmg').onclick=()=>buyUpgrade('dmg');
@@ -7719,6 +7869,9 @@ window.NEXUS={G,P,input,WEAPONS,ENEMY_TYPES,ART,artImg,bgImg,AudioSys,KEYMAP,
  talentPointsAvailable,talentReqMet,talentReqText,talentBonuses,
  activeTalentBonuses,spendTalent,talentResetCost,resetTalents,
  refreshTalents,openTalents,autoSpendTalents,
+ OFFLINE,offlineStageBasis,offlinePowerMul,computeOfflineReward,
+ fmtOfflineDuration,refreshOfflinePanel,openOfflinePanel,maybeShowOffline,
+ collectOffline,clearOfflinePending,getOfflinePending,
  setSaveKey:function(k){activeSaveKey=k},getSaveKey:function(){return activeSaveKey}};
 </script>
 
@@ -7751,7 +7904,7 @@ function lsSet(k,v){try{localStorage.setItem(k,v);return true}catch(e){return fa
 function lsDel(k){try{localStorage.removeItem(k)}catch(e){}}
 
 /* ---------- preparação reproduzível de cada teste ---------- */
-var TRANSIENT=['death','victory','pause','shrine','inventory','mapov','howto','confirm','attrs','skills','stages','talents'];
+var TRANSIENT=['death','victory','pause','shrine','inventory','mapov','howto','confirm','attrs','skills','stages','talents','offline'];
 function closeTransient(){TRANSIENT.forEach(function(id){N.closeOverlay(id)})}
 function step(n){for(var i=0;i<(n||1);i++)N.updatePlayer(DT)}
 function setup(x,y){
@@ -11514,6 +11667,258 @@ T('idle-talent-hud-novo-jogo','sistemas','NEXUS IDLE Etapa 6: selo TAL acompanha
   N.talentPointsAvailable()===0,'Novo jogo zera nível e árvore',
   'nível='+N.IDLE.level+' gastos='+N.talentPointsSpent());
  return 'selo fiel aos pontos · novo jogo sem resíduo de talentos';});
+/* ===== NEXUS IDLE · ETAPA 7 — OFFLINE LIMITADO =====
+   Baseline antes da etapa: 169/169 automatizados aprovados.
+   Estes 10 testes executam tempo/teto/taxa/coleta única/
+   anti-relógio/persistência/painel/autopiloto de verdade.
+   Base conferida à mão (estágio 1-1, nível 1, ciclo 1, dano ×1):
+   waves ◆62/39 XP + farm ◆21/16 XP = ◆83/55 XP por execução;
+   1h a 50% = 4 execuções × 0,5 = ◆166/110 XP. */
+T('idle-offline-minimo','sistemas','NEXUS IDLE Etapa 7: ausência menor que 5min não rende nem exibe','CRITICO','computeOfflineReward/maybeShowOffline',
+ 'Calcular 4min59s e 5min exatos; tentar exibir com ausência curta.',
+ 'Tela abrindo por fechar/abrir rápido ou recompensa por segundos.',
+ 'Verificar OFFLINE.minMs e o corte em computeOfflineReward.',function(){
+ setup(300);var now=Date.now();
+ assert(N.OFFLINE.minMs===5*60*1000&&N.OFFLINE.capMs===8*3600*1000&&
+  N.OFFLINE.rate===.5,'Constantes: mínimo 5min, teto 8h, taxa 50%',
+  JSON.stringify(N.OFFLINE));
+ assert(N.computeOfflineReward(now-4*60*1000-59000,now)===null,
+  '4min59s: nenhuma recompensa','rendeu cedo demais');
+ var r=N.computeOfflineReward(now-5*60*1000,now);
+ assert(r&&r.essence===13&&r.xp===9,
+  '5min exatos: ◆13 e 9 XP (base ◆83/55 × 5/15 × 50%)',
+  r?('◆'+r.essence+'/'+r.xp+' XP'):'null');
+ assert(N.maybeShowOffline(now-60*1000,now)===null&&
+  !$('offline').classList.contains('open')&&!N.getOfflinePending(),
+  'Ausência curta não abre a tela nem cria pendente','tela abriu');
+ return '4min59s=zero · 5min=◆13/9 XP · sem tela em ausência curta';});
+T('idle-offline-taxa','sistemas','NEXUS IDLE Etapa 7: taxa de 50% exata sobre a caça do estágio','CRITICO','offlineStageBasis/computeOfflineReward',
+ 'Conferir a base do 1-1 e os valores de 1h e 2h de ausência.',
+ 'Taxa diferente da aprovada (50%) ou base desconectada do estágio.',
+ 'Verificar offlineStageBasis e OFFLINE.rate/runMinutes.',function(){
+ setup(300);var now=Date.now();
+ var basis=N.offlineStageBasis('1-1');
+ assert(basis.essence===83&&basis.xp===55,
+  'Base 1-1: waves ◆62/39 XP + farm ◆21/16 XP = ◆83/55 XP',
+  '◆'+basis.essence+'/'+basis.xp+' XP');
+ var r1=N.computeOfflineReward(now-3600*1000,now);
+ assert(r1.essence===166&&r1.xp===110&&r1.rate===.5&&!r1.capped,
+  '1h a 50%: ◆166 e 110 XP','◆'+r1.essence+'/'+r1.xp+' XP');
+ var r2=N.computeOfflineReward(now-2*3600*1000,now);
+ assert(r2.essence===332&&r2.xp===220,
+  '2h: o dobro exato (◆332/220 XP)','◆'+r2.essence+'/'+r2.xp+' XP');
+ return 'base ◆83/55 · 1h=◆166/110 XP · 2h=◆332/220 XP a 50%';});
+T('idle-offline-teto','sistemas','NEXUS IDLE Etapa 7: teto de 8h acumuladas, sem render além','CRITICO','computeOfflineReward (capMs)',
+ 'Comparar 8h, 24h e 72h de ausência e o tempo creditado.',
+ 'Ausência longa inflando Essência/XP sem limite.',
+ 'Verificar creditedMs=min(elapsed,capMs) em computeOfflineReward.',function(){
+ setup(300);var now=Date.now();
+ var r8=N.computeOfflineReward(now-8*3600*1000,now);
+ var r24=N.computeOfflineReward(now-24*3600*1000,now);
+ var r72=N.computeOfflineReward(now-72*3600*1000,now);
+ assert(r8.essence===1328&&r8.xp===880&&!r8.capped,
+  '8h exatas: ◆1328 e 880 XP, sem corte',
+  '◆'+r8.essence+'/'+r8.xp+' XP capped='+r8.capped);
+ assert(r24.essence===r8.essence&&r24.xp===r8.xp&&r24.capped&&
+  r24.creditedMs===N.OFFLINE.capMs&&r24.elapsedMs===24*3600*1000,
+  '24h rende igual a 8h (teto) e marca capped',
+  '◆'+r24.essence+'/'+r24.xp+' XP');
+ assert(r72.essence===r8.essence&&r72.xp===r8.xp,
+  '72h também para no teto','◆'+r72.essence+'/'+r72.xp+' XP');
+ return '8h=24h=72h=◆1328/880 XP · creditado nunca passa de 8h';});
+T('idle-offline-anti-relogio','sistemas','NEXUS IDLE Etapa 7: relógio futuro/negativo/lixo rende zero e saneia','CRITICO','computeOfflineReward/sanitizeIdle',
+ 'Carimbo no futuro, negativo, zero, NaN e texto; saneamento de save com futuro.',
+ 'Mexer no relógio do aparelho gerando recompensa infinita.',
+ 'Verificar o corte elapsed<minMs e o clamp do futuro em sanitizeIdle.',function(){
+ setup(300);var now=Date.now();
+ assert(N.computeOfflineReward(now+3600*1000,now)===null,
+  'Carimbo 1h no futuro: zero','rendeu do futuro');
+ assert(N.computeOfflineReward(now+365*24*3600*1000,now)===null,
+  'Carimbo 1 ano no futuro: zero','rendeu do futuro');
+ assert(N.computeOfflineReward(-1000,now)===null&&
+  N.computeOfflineReward(0,now)===null&&
+  N.computeOfflineReward(NaN,now)===null&&
+  N.computeOfflineReward('ontem',now)===null&&
+  N.computeOfflineReward(null,now)===null,
+  'Negativo/zero/NaN/texto/nulo: zero','lixo rendeu');
+ var d=N.sanitizeIdle({level:3,lastActiveAt:now+10*3600*1000},now);
+ assert(d.lastActiveAt<=now&&d.lastActiveAt>now-5000,
+  'Save com futuro é saneado para agora','lastActiveAt='+d.lastActiveAt);
+ assert(N.computeOfflineReward(d.lastActiveAt,now)===null,
+  'Após sanear, nenhuma recompensa','saneado rendeu');
+ return 'futuro/negativo/lixo=zero · saneamento apara o futuro';});
+T('idle-offline-estagio-poder','sistemas','NEXUS IDLE Etapa 7: recompensa proporcional ao estágio e ao poder','CRITICO','offlineStageBasis/offlinePowerMul',
+ 'Comparar bases 1-1/1-3/1-5 e o bônus de poder com dano ×1/×3/×99.',
+ 'Offline igual em qualquer estágio ou poder sem efeito/sem teto.',
+ 'Verificar waves/farm por estágio e offlinePowerMul com clamp.',function(){
+ setup(300);var now=Date.now();
+ var b1=N.offlineStageBasis('1-1'),b3=N.offlineStageBasis('1-3'),
+     b5=N.offlineStageBasis('1-5');
+ assert(b3.essence>b1.essence&&b5.essence>b3.essence&&
+  b3.xp>b1.xp&&b5.xp>b3.xp,
+  'Base cresce com o estágio (1-1 < 1-3 < 1-5)',
+  '◆'+Math.round(b1.essence)+'/'+Math.round(b3.essence)+'/'+
+  Math.round(b5.essence));
+ assert(N.offlinePowerMul()===1,'Dano ×1: poder offline ×1',
+  'mul='+N.offlinePowerMul());
+ P.dmgMul=3;
+ assert(N.offlinePowerMul()===1.5,'Dano ×3: poder offline ×1,5',
+  'mul='+N.offlinePowerMul());
+ var r=N.computeOfflineReward(now-3600*1000,now);
+ assert(r.essence===249&&r.xp===165,
+  '1h com dano ×3: ◆249/165 XP (×1,5 sobre ◆166/110)',
+  '◆'+r.essence+'/'+r.xp+' XP');
+ P.dmgMul=99;
+ assert(N.offlinePowerMul()===2,'Poder offline tem teto ×2',
+  'mul='+N.offlinePowerMul());
+ N.recomputeStats();
+ return 'estágio maior rende mais · poder ×1→×1,5→teto ×2';});
+T('idle-offline-coleta-unica','sistemas','NEXUS IDLE Etapa 7: coleta única por COLETAR e por FECHAR, sem duplicar','CRITICO','maybeShowOffline/collectOffline (DOM)',
+ 'Exibir 1h, coletar pelo botão, tentar coletar/fechar de novo; repetir fechando pelo FECHAR.',
+ 'Clique duplo ou FECHAR duplicando/perdendo a recompensa.',
+ 'Verificar offlinePending limpo antes do crédito em collectOffline.',function(){
+ setup(300);var now=Date.now(),ess0=G.essence;
+ var r=N.maybeShowOffline(now-3600*1000,now);
+ assert(r&&$('offline').classList.contains('open'),
+  'Tela abre com a recompensa pendente','tela fechada');
+ $('btnOfflineCollect').click();
+ assert(G.essence===ess0+166&&N.IDLE.xp===30&&N.IDLE.level===2,
+  'COLETAR credita ◆166 e 110 XP (nível 2, 30 XP restantes)',
+  '◆'+G.essence+' Nv'+N.IDLE.level+' XP'+N.IDLE.xp);
+ assert(!N.getOfflinePending()&&!$('offline').classList.contains('open'),
+  'Pendente limpo e tela fechada após coletar','pendente vazou');
+ assert(N.collectOffline()===null&&G.essence===ess0+166,
+  'Coletar de novo não credita nada','duplicou');
+ document.querySelector('[data-close="offline"]').click();
+ assert(G.essence===ess0+166,'FECHAR após coletar não credita','duplicou');
+ /* caminho FECHAR coleta sem perda */
+ setup(300);ess0=G.essence;
+ N.maybeShowOffline(now-3600*1000,now);
+ document.querySelector('[data-close="offline"]').click();
+ assert(G.essence===ess0+166&&!N.getOfflinePending()&&
+  !$('offline').classList.contains('open'),
+  'FECHAR coleta a recompensa uma vez, sem perda','◆'+G.essence);
+ return 'COLETAR e FECHAR creditam 1× · repetição não duplica';});
+T('idle-offline-persistencia','sistemas','NEXUS IDLE Etapa 7: carimbo no save v2, coleta persiste e reabrir não duplica','CRITICO','saveGame/readSave/applySave (chave temporária)',
+ 'Salvar, envelhecer o carimbo em 2h no save, carregar, coletar e conferir o save novo.',
+ 'Carimbo não atualizado ao salvar/coletar, rendendo o mesmo período de novo.',
+ 'Verificar IDLE.lastActiveAt em saveGame e collectOffline.',function(){
+ setup(300);
+ assert(N.saveGame()===true,'saveGame grava','retornou false');
+ assert(Math.abs(N.IDLE.lastActiveAt-Date.now())<5000,
+  'Salvar atualiza o carimbo para agora','carimbo='+N.IDLE.lastActiveAt);
+ var raw=JSON.parse(lsGet(N.getSaveKey()));
+ raw.idle.lastActiveAt=Date.now()-2*3600*1000; // simula 2h fora
+ raw.savedAt=raw.idle.lastActiveAt;
+ lsSet(N.getSaveKey(),JSON.stringify(raw));
+ var d=N.readSave();
+ assert(d&&Math.abs(d.idle.lastActiveAt-raw.idle.lastActiveAt)<1000,
+  'Carimbo antigo sobrevive à leitura saneada','leitura alterou');
+ var lastAt=d.idle.lastActiveAt;
+ N.applySave(d);G.mode='play';G.started=true;
+ var r=N.maybeShowOffline(lastAt);
+ assert(r&&r.essence===332&&r.xp===220,'2h fora: ◆332/220 XP na tela',
+  r?('◆'+r.essence+'/'+r.xp+' XP'):'null');
+ N.collectOffline();
+ var d2=N.readSave();
+ assert(d2.essence===332&&Math.abs(d2.idle.lastActiveAt-Date.now())<5000,
+  'Coleta persiste Essência e carimbo novo no save v2',
+  '◆'+d2.essence+' carimbo='+d2.idle.lastActiveAt);
+ assert(N.computeOfflineReward(d2.idle.lastActiveAt)===null,
+  'Reabrir em seguida não rende o mesmo período','duplicou ao reabrir');
+ return 'carimbo salva/coletar · ◆332 persistido · reabrir=zero';});
+T('idle-offline-painel','sistemas','NEXUS IDLE Etapa 7: painel contido, FECHAR fixo e pausa central do AUTO','CRITICO','Painel offline (DOM) × ModalPause',
+ 'Abrir com AUTO ligado (ausência com teto), conferir estrutura/textos, coletar restaurando o AUTO; repetir com AUTO desligado.',
+ 'Painel estourando a tela, mundo rodando na consulta ou AUTO alterado.',
+ 'Verificar openOfflinePanel/refreshOfflinePanel e a pausa central.',function(){
+ setup(300);var now=Date.now();
+ var qaWasOpen=$('qaov').classList.contains('open');
+ if(qaWasOpen)window.NEXUS_QA.close();
+ try{
+  N.setAutoCombat(true,{silent:true});
+  var p0=N.ModalPause.pauses;
+  N.maybeShowOffline(now-24*3600*1000,now);
+  assert($('offline').classList.contains('open'),'Tela offline abre','fechada');
+  assert(N.ModalPause.active&&N.ModalPause.pauses===p0+1&&
+   N.modalWorldFrozen()===true&&N.updateAutoCombat(DT)===null,
+   'Consulta congela AUTO/mundo (pausa central)','mundo não congelou');
+  var panel=$('offline').querySelector('.panel');
+  var head=panel.querySelector('.panelHead'),
+   scroll=panel.querySelector('.panelScroll'),
+   foot=panel.querySelector('.panelFoot');
+  assert(head&&scroll&&foot,'Cabeçalho fixo, rolagem interna e rodapé',
+   'estrutura incompleta');
+  var rect=panel.getBoundingClientRect();
+  assert(rect.top>=-1&&rect.bottom<=innerHeight+1&&
+   rect.right<=innerWidth+1,'Painel contido na tela',
+   'retângulo '+num(rect.top)+'→'+num(rect.bottom));
+  assert(/FECHAR/.test(foot.textContent),'FECHAR fixo no rodapé',
+   foot.textContent);
+  assert(/24h 00min/.test($('offlineTime').textContent)&&
+   /1-1/.test($('offlineTime').textContent),
+   'Tempo de ausência e estágio exibidos',$('offlineTime').textContent);
+  assert($('offlineEssence').textContent==='◆ 1328'&&
+   $('offlineXp').textContent==='880 XP',
+   'Valores do teto exibidos',
+   $('offlineEssence').textContent+' / '+$('offlineXp').textContent);
+  assert(/Teto de 8h/.test($('offlineNote').textContent)&&
+   /50%/.test($('offlineNote').textContent),
+   'Nota explica teto e taxa de 50%',$('offlineNote').textContent);
+  N.collectOffline();
+  assert(!N.ModalPause.active&&N.IDLE.auto.combat===true,
+   'Coletar restaura o AUTO ligado','auto='+N.IDLE.auto.combat);
+  setup(300);N.setAutoCombat(false,{silent:true});
+  N.maybeShowOffline(now-3600*1000,now);
+  N.collectOffline();
+  assert(N.IDLE.auto.combat===false,'AUTO desligado permanece desligado',
+   'auto ligou sozinho');
+ }finally{if(qaWasOpen)window.NEXUS_QA.open()}
+ return 'contido · FECHAR fixo · pausa central · AUTO restaurado';});
+T('idle-offline-autopiloto','sistemas','NEXUS IDLE Etapa 7: autopiloto distribui pontos ganhos; desligado, ficam livres','CRITICO','collectOffline/autoSpendPoints',
+ 'Coletar 8h (880 XP) com AUTO ligado e conferir atributos/talentos; repetir desligado.',
+ 'Pontos acumulando com AUTO ligado ou distribuídos sem o jogador pedir.',
+ 'Verificar autoSpendPoints chamado na coleta só com AUTO ligado.',function(){
+ setup(300);var now=Date.now();
+ N.setAutoCombat(true,{silent:true});
+ N.maybeShowOffline(now-8*3600*1000,now);
+ N.collectOffline();
+ assert(N.IDLE.level===4,'880 XP: nível 1→4','nível='+N.IDLE.level);
+ var attrs=N.IDLE.attrs.str+N.IDLE.attrs.agi+
+  N.IDLE.attrs.vit+N.IDLE.attrs.spi;
+ assert(attrs===9&&N.IDLE.points===0,
+  'Autopiloto distribuiu os 9 pontos de atributo',
+  'attrs='+attrs+' livres='+N.IDLE.points);
+ assert(N.talentPointsSpent()===3&&N.talentPointsAvailable()===0,
+  'Autopiloto distribuiu os 3 pontos de talento',
+  'gastos='+N.talentPointsSpent());
+ setup(300);N.setAutoCombat(false,{silent:true});
+ N.maybeShowOffline(now-8*3600*1000,now);
+ N.collectOffline();
+ assert(N.IDLE.level===4&&N.IDLE.points===9&&
+  N.talentPointsAvailable()===3,
+  'AUTO desligado: 9 atributos e 3 talentos ficam livres',
+  'pts='+N.IDLE.points+' talentos='+N.talentPointsAvailable());
+ return 'AUTO distribui 9+3 · desligado preserva os pontos';});
+T('idle-offline-novo-jogo','sistemas','NEXUS IDLE Etapa 7: novo jogo sem resíduo offline e save novo não rende','ALTO','resetWorld/saveGame/computeOfflineReward',
+ 'Criar pendente, começar novo jogo e conferir limpeza; salvar e calcular de imediato.',
+ 'Coleta de uma jornada vazando para o novo jogo.',
+ 'Verificar clearOfflinePending em resetWorld e carimbo do save novo.',function(){
+ setup(300);var now=Date.now();
+ N.maybeShowOffline(now-3600*1000,now);
+ assert(N.getOfflinePending()&&$('offline').classList.contains('open'),
+  'Pendente criado para o teste','sem pendente');
+ N.resetWorld(false);G.mode='play';G.started=true;
+ assert(!N.getOfflinePending()&&!$('offline').classList.contains('open')&&
+  N.IDLE.level===1&&N.IDLE.lastActiveAt===0,
+  'Novo jogo limpa pendente/tela e zera o carimbo',
+  'nível='+N.IDLE.level+' carimbo='+N.IDLE.lastActiveAt);
+ assert(N.computeOfflineReward(N.IDLE.lastActiveAt,now)===null,
+  'Carimbo zerado não rende','rendeu do nada');
+ N.saveGame();
+ var d=N.readSave();
+ assert(d&&N.computeOfflineReward(d.idle.lastActiveAt)===null,
+  'Save recém-criado não rende offline ao reabrir','rendeu cedo');
+ return 'sem resíduo entre jornadas · save novo=zero offline';});
 M('manual-sensacao','Sensação e diversão dos controles (jogador humano)','ALTO','Jogo inteiro',
  'Jogar movimentação/combate com mouse + teclado (e toque no celular) e avaliar resposta, peso e diversão.',
  'NÃO EXECUTADO — exige um jogador humano jogando.');
@@ -11574,6 +11979,7 @@ function restore(snap){
  });
  document.querySelectorAll('.overlay').forEach(function(o){
   o.classList.toggle('open',!!snap.overlays[o.id])});
+ if(N.clearOfflinePending)N.clearOfflinePending(); // Etapa 7: sem coleta vazada
  if(N.syncModalPause)N.syncModalPause();
  $('hud').classList.toggle('on',snap.hud);
  $('touch').classList.toggle('playing',snap.touch);
