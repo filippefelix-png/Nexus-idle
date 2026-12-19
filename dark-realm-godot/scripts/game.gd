@@ -788,7 +788,7 @@ func _hero_died() -> void:
 
 func _shoot(from: Vector2, to: Vector2, dano: float, color: Color) -> void:
     var node := Sprite2D.new()
-    node.texture = Factory.TEX["orbe"]
+    node.texture = Factory.tex("orbe")
     node.modulate = color
     node.scale = Vector2(1.6, 1.6)
     node.position = px(from) + Vector2(0, -42)

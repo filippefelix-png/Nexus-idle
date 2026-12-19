@@ -39,7 +39,7 @@ func build(ground_parent: Node2D, props_parent: Node2D) -> Dictionary:
     var rng := RandomNumberGenerator.new()
     rng.seed = 19122026
     var ground := Sprite2D.new()
-    ground.texture = Factory.TEX["chao"]
+    ground.texture = Factory.tex("chao")
     ground.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
     ground.position = Vector2(0, -62.0 * U)
     ground.z_index = -100
